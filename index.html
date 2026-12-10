@@ -6,51 +6,61 @@
     <title>ЗагадкаРум — Викторины по городам мира</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-        body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; }
+        body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.6; overflow-x: hidden; }
         
+        /* Шапка */
         nav { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 16px 20px; }
         .nav-box { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.5rem; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .logo { font-size: 1.5rem; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
         .nav-links { display: flex; gap: 24px; }
-        .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: color 0.2s; }
         .nav-links a:hover { color: #38bdf8; }
 
+        /* Эффект выплывания элементов при прокрутке (из пустоты) */
+        .reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Плавное переключение экранов (Главная <-> Тест) */
+        .screen { transition: opacity 0.45s ease, transform 0.45s ease; }
+        .screen-hidden { opacity: 0; transform: translateY(15px); pointer-events: none; position: absolute; width: 100%; top: 0; left: 0; visibility: hidden; }
+        .screen-active { opacity: 1; transform: translateY(0); pointer-events: auto; position: relative; visibility: visible; }
+
+        /* Главная страница */
         .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-        .hero { text-align: center; padding: 90px 20px 80px; background: radial-gradient(circle at top, #1e293b 0%, #0f172a 75%); }
+        .hero { text-align: center; padding: 95px 20px 85px; background: radial-gradient(circle at top, #1e293b 0%, #0f172a 75%); }
         .hero-badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 16px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
         .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; max-width: 780px; margin-inline: auto; }
         .hero p { color: #94a3b8; font-size: 1.15rem; max-width: 620px; margin: 0 auto; }
 
-        .section { padding: 65px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+        .section { padding: 70px 0; border-top: 1px solid rgba(255,255,255,0.06); }
         .section-title { text-align: center; font-size: 2rem; margin-bottom: 10px; }
         .section-sub { text-align: center; color: #94a3b8; margin-bottom: 40px; }
         
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .card { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 25px; }
+        .card { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 25px; transition: border-color 0.3s, transform 0.3s; }
+        .card:hover { border-color: rgba(56, 189, 248, 0.35); transform: translateY(-4px); }
         .card-icon { font-size: 2rem; margin-bottom: 12px; }
         .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
         .card p { color: #94a3b8; font-size: 0.95rem; }
 
-        .primary-btn { display: inline-block; background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%); color: #fff; text-decoration: none; padding: 18px 46px; font-size: 1.2rem; font-weight: 700; border-radius: 14px; box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35); transition: transform 0.2s; }
-        .primary-btn:hover { transform: translateY(-3px); }
+        .primary-btn { display: inline-block; background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%); color: #fff; border: none; padding: 18px 46px; font-size: 1.2rem; font-weight: 700; border-radius: 14px; cursor: pointer; box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35); transition: transform 0.2s, box-shadow 0.2s; }
+        .primary-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(56, 189, 248, 0.5); }
 
-        .ad-slot { margin: 30px auto; padding: 18px; border-radius: 14px; border: 1px dashed rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.3); text-align: center; color: #64748b; font-size: 0.85rem; }
+        .ad-slot { margin: 35px auto; padding: 18px; border-radius: 14px; border: 1px dashed rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.3); text-align: center; color: #64748b; font-size: 0.85rem; }
         footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 35px 20px; text-align: center; color: #64748b; font-size: 0.9rem; }
 
-        #test { display: none; max-width: 700px; margin: 40px auto; padding: 0 20px; }
-        #test:target { display: block; }
-        body:has(#test:target) #home { display: none; }
-
+        /* Экран теста */
+        #quiz-screen { max-width: 700px; margin: 40px auto; padding: 0 20px; }
         .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .back-btn { background: #1e293b; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 10px; text-decoration: none; font-size: 0.95rem; }
+        .back-btn { background: #1e293b; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
         .back-btn:hover { background: #334155; color: #fff; }
         .badge { background: #1e293b; padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(56,189,248,0.3); color: #38bdf8; font-weight: 600; font-size: 0.9rem; }
         
-        .game-box { background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 25px; }
+        .game-box { background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
         .img-wrap { width: 100%; height: 320px; border-radius: 14px; overflow: hidden; margin: 18px 0; background: #1e293b; }
         .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
         .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .opt-btn { background: rgba(51, 65, 85, 0.6); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 15px; border-radius: 12px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+        .opt-btn { background: rgba(51, 65, 85, 0.6); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 15px; border-radius: 12px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
         .opt-btn:hover { background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; }
 
         @media (max-width: 768px) {
@@ -64,106 +74,146 @@
 
     <nav>
         <div class="nav-box">
-            <a href="#" class="logo">🧩 ЗагадкаРум</a>
+            <div class="logo" onclick="goHome()">🧩 ЗагадкаРум</div>
             <div class="nav-links">
-                <a href="#about">О проекте</a>
-                <a href="#modes">Режимы</a>
-                <a href="#bottom-start">К тесту</a>
+                <a href="#about" onclick="goHome()">О проекте</a>
+                <a href="#modes" onclick="goHome()">Режимы</a>
+                <a href="#bottom-start" onclick="goHome()">К тесту</a>
             </div>
         </div>
     </nav>
 
-    <div id="home">
-        <section class="hero">
-            <div class="container">
-                <div class="hero-badge">🌍 Онлайн-викторина по географии</div>
-                <h1>Сможешь угадать город мира всего по одной фотографии?</h1>
-                <p>Проверь свою интуицию и знания в ЗагадкаРум! Листай ниже, чтобы узнать правила игры и запустить викторину.</p>
-            </div>
-        </section>
+    <div style="position: relative;">
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <div id="home-screen" class="screen screen-active">
+            <section class="hero">
+                <div class="container reveal visible">
+                    <div class="hero-badge">🌍 Онлайн-викторина по географии</div>
+                    <h1>Сможешь угадать город мира всего по одной фотографии?</h1>
+                    <p>Проверь свою интуицию и знания в ЗагадкаРум! Листай ниже, чтобы узнать правила игры и запустить викторину.</p>
+                </div>
+            </section>
 
-        <section id="about" class="section">
-            <div class="container">
-                <h2 class="section-title">Как проходит игра?</h2>
-                <p class="section-sub">Простые правила — никаких регистраций и сложных настроек</p>
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="card-icon">📸</div>
-                        <h3>1. Смотри на фото</h3>
-                        <p>В каждом раунде появляется снимок одного из городов. Ищи подсказки в архитектуре и деталях.</p>
+            <section id="about" class="section">
+                <div class="container">
+                    <h2 class="section-title reveal">Как проходит игра?</h2>
+                    <p class="section-sub reveal">Простые правила — никаких регистраций и сложных настроек</p>
+                    <div class="grid-3">
+                        <div class="card reveal">
+                            <div class="card-icon">📸</div>
+                            <h3>1. Смотри на фото</h3>
+                            <p>В каждом раунде появляется снимок одного из городов. Ищи подсказки в архитектуре и деталях.</p>
+                        </div>
+                        <div class="card reveal">
+                            <div class="card-icon">🎯</div>
+                            <h3>2. Выбирай ответ</h3>
+                            <p>Тебе даётся 4 варианта ответа. Подумай внимательно — только один из них правильный.</p>
+                        </div>
+                        <div class="card reveal">
+                            <div class="card-icon">🏆</div>
+                            <h3>3. Набирай очки</h3>
+                            <p>За каждый верный ответ начисляются баллы. Пройди все раунды и узнай свой результат.</p>
+                        </div>
                     </div>
-                    <div class="card">
-                        <div class="card-icon">🎯</div>
-                        <h3>2. Выбирай ответ</h3>
-                        <p>Тебе даётся 4 варианта ответа. Подумай внимательно — только один из них правильный.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🏆</div>
-                        <h3>3. Набирай очки</h3>
-                        <p>За каждый верный ответ начисляются баллы. Пройди все раунды и узнай свой результат.</p>
+                    <div class="ad-slot reveal">Рекламный блок (место для баннера РСЯ или партнерской сети)</div>
+                </div>
+            </section>
+
+            <section id="modes" class="section">
+                <div class="container">
+                    <h2 class="section-title reveal">Что ждёт тебя в тестах</h2>
+                    <p class="section-sub reveal">Подборка локаций разной сложности</p>
+                    <div class="grid-3">
+                        <div class="card reveal">
+                            <div class="card-icon">🏙️</div>
+                            <h3>Столицы мира</h3>
+                            <p>Самые узнаваемые панорамы Парижа, Токио, Нью-Йорка, Лондона и других мегаполисов.</p>
+                        </div>
+                        <div class="card reveal">
+                            <div class="card-icon">🏛️</div>
+                            <h3>Исторические центры</h3>
+                            <p>Уютные европейские площади, древние храмы и знаменитые набережные.</p>
+                        </div>
+                        <div class="card reveal">
+                            <div class="card-icon">🌃</div>
+                            <h3>Ночные огни</h3>
+                            <p>Усложнённый формат — попробуй узнать город по его вечерней подсветке.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="ad-slot">Рекламный блок (место для баннера РСЯ или партнерской сети)</div>
-            </div>
-        </section>
+            </section>
 
-        <section id="modes" class="section">
-            <div class="container">
-                <h2 class="section-title">Что ждёт тебя в тестах</h2>
-                <p class="section-sub">Подборка локаций разной сложности</p>
-                <div class="grid-3">
-                    <div class="card">
-                        <div class="card-icon">🏙️</div>
-                        <h3>Столицы мира</h3>
-                        <p>Самые узнаваемые панорамы Парижа, Токио, Нью-Йорка, Лондона и других мегаполисов.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🏛️</div>
-                        <h3>Исторические центры</h3>
-                        <p>Уютные европейские площади, древние храмы и знаменитые набережные.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🌃</div>
-                        <h3>Ночные огни</h3>
-                        <p>Усложнённый формат — попробуй узнать город по его вечерней подсветке.</p>
-                    </div>
+            <section id="bottom-start" class="section" style="text-align: center;">
+                <div class="container reveal">
+                    <h2 class="section-title">Готов проверить себя?</h2>
+                    <p class="section-sub">Прохождение теста займёт всего 2 минуты</p>
+                    <button class="primary-btn" onclick="goQuiz()">Пройти тест 🚀</button>
+                </div>
+            </section>
+
+            <footer>
+                © 2026 ЗагадкаРум — Развлекательно-познавательный портал викторин.
+            </footer>
+        </div>
+
+        <!-- ЭКРАН ТЕСТА -->
+        <div id="quiz-screen" class="screen screen-hidden">
+            <div class="quiz-top">
+                <button class="back-btn" onclick="goHome()">← На главную</button>
+                <div class="badge">Раунд: 1 / 10 | Очки: 0</div>
+            </div>
+
+            <div class="game-box">
+                <h2 style="text-align: center;">Какой город изображён на фото?</h2>
+                <div class="img-wrap">
+                    <img src="https://wikimedia.org" alt="Город">
+                </div>
+                <div class="options">
+                    <button class="opt-btn">Берлин</button>
+                    <button class="opt-btn">Париж</button>
+                    <button class="opt-btn">Мадрид</button>
+                    <button class="opt-btn">Рим</button>
                 </div>
             </div>
-        </section>
-
-        <section id="bottom-start" class="section" style="text-align: center;">
-            <div class="container">
-                <h2 class="section-title">Готов проверить себя?</h2>
-                <p class="section-sub">Прохождение теста займёт всего 2 минуты</p>
-                <a href="#test" class="primary-btn" onclick="window.scrollTo(0,0)">Пройти тест 🚀</a>
-            </div>
-        </section>
-
-        <footer>
-            © 2026 ЗагадкаРум — Развлекательно-познавательный портал викторин.
-        </footer>
+            <div class="ad-slot">Рекламный блок под вопросом</div>
+        </div>
     </div>
 
-    <div id="test">
-        <div class="quiz-top">
-            <a href="#" class="back-btn">← На главную</a>
-            <div class="badge">Раунд: 1 / 10 | Очки: 0</div>
-        </div>
+    <script>
+        // Плавное появление элементов при прокрутке
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
 
-        <div class="game-box">
-            <h2 style="text-align: center;">Какой город изображён на фото?</h2>
-            <div class="img-wrap">
-                <img src="https://wikimedia.org" alt="Город">
-            </div>
-            <div class="options">
-                <button class="opt-btn">Берлин</button>
-                <button class="opt-btn">Париж</button>
-                <button class="opt-btn">Мадрид</button>
-                <button class="opt-btn">Рим</button>
-            </div>
-        </div>
-        <div class="ad-slot">Рекламный блок под вопросом</div>
-    </div>
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Плавный переход на тест
+        function goQuiz() {
+            const home = document.getElementById('home-screen');
+            const quiz = document.getElementById('quiz-screen');
+            home.classList.replace('screen-active', 'screen-hidden');
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                quiz.classList.replace('screen-hidden', 'screen-active');
+            }, 250);
+        }
+
+        // Плавный возврат на главную
+        function goHome() {
+            const home = document.getElementById('home-screen');
+            const quiz = document.getElementById('quiz-screen');
+            if (quiz.classList.contains('screen-active')) {
+                quiz.classList.replace('screen-active', 'screen-hidden');
+                setTimeout(() => {
+                    home.classList.replace('screen-hidden', 'screen-active');
+                }, 250);
+            }
+        }
+    </script>
 
 </body>
 </html>

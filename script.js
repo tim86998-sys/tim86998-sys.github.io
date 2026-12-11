@@ -15,7 +15,6 @@ let currentStep = 0;
 let score = 0;
 let locked = false;
 
-// Проверяем при входе на сайт: если ник уже сохранён — сразу кидаем в Личный кабинет!
 window.addEventListener('DOMContentLoaded', () => {
     const savedNick = localStorage.getItem('zagadka_nick');
     updateNavMenu(savedNick);
@@ -24,7 +23,6 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Обновляем верхнее меню в зависимости от того, зарегистрирован ли игрок
 function updateNavMenu(nick) {
     const navMenu = document.getElementById('nav-menu');
     if (nick) {
@@ -41,7 +39,6 @@ function updateNavMenu(nick) {
     }
 }
 
-// Плавное появление блоков при прокрутке
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -49,7 +46,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// Переключение между экранами (Главная / Кабинет / Тест)
 function switchScreen(targetId, instant = false) {
     const screens = ['home-screen', 'cabinet-screen', 'quiz-screen'];
     screens.forEach(id => {
@@ -73,12 +69,10 @@ function switchScreen(targetId, instant = false) {
     }
 }
 
-// Клик по логотипу "ЗагадкаРум" всегда открывает Главную страницу
 function goHome() {
     switchScreen('home-screen');
 }
 
-// Открытие Личного кабинета
 function openCabinet(instant = false) {
     const nick = localStorage.getItem('zagadka_nick') || 'Игрок';
     const best = Number(localStorage.getItem('zagadka_best') || 0);
@@ -120,7 +114,6 @@ function scrollToId(id) {
     setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 100);
 }
 
-// Запуск теста
 function goQuiz() {
     currentStep = 0;
     score = 0;
@@ -130,7 +123,6 @@ function goQuiz() {
     switchScreen('quiz-screen');
 }
 
-// Выход из теста (возвращает в кабинет, если есть ник, или на главную)
 function exitQuiz() {
     const savedNick = localStorage.getItem('zagadka_nick');
     if (savedNick) {
@@ -254,9 +246,25 @@ function saveNickname() {
     openCabinet();
 }
 
-function resetNick() {
-    localStorage.removeItem('zagadka_nick');
-    localStorage.removeItem('zagadka_best');
-    updateNavMenu(null);
-    goHome();
+// Открытие размытого окна смены ника (подставляет прошлый ник, чтобы пользователь сам его стёр)
+function openNickModal() {
+    const modal = document.getElementById('nick-modal');
+    const input = document.getElementById('modal-nick-input');
+    input.value = localStorage.getItem('zagadka_nick') || '';
+    input.style.borderColor = 'rgba(244, 241, 234, 0.2)';
+    modal.classList.add('open');
+    setTimeout(() => input.focus(), 100);
 }
+
+function closeNickModal() {
+    document.getElementById('nick-modal').classList.remove('open');
+}
+
+function confirmNewNick() {
+    const input = document.getElementById('modal-nick-input');
+    const newNick = input.value.trim();
+    if (!newNick) {
+        input.style.borderColor = '#ef4444';
+        input.placeholder = 'Впиши новый ник!';
+        return;
+    }

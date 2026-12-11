@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -18,43 +18,41 @@
                 <span>ЗагадкаРум</span>
             </div>
             <div class="nav-links" id="nav-menu">
-                <a onclick="scrollToId('about')">Механика</a>
-                <a onclick="scrollToId('modes')">Локации</a>
-                <a onclick="smoothScrollBottom()">Начать</a>
+                <a onclick="smoothScrollBottom()">Начать тест</a>
             </div>
         </div>
     </nav>
 
     <main>
-        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <!-- ГЛАВНАЯ СТРАНИЦА (строго по центру и без лишних кнопок) -->
         <div id="home-screen" class="screen screen-active">
             <section class="hero">
-                <div class="container reveal visible">
+                <div class="container center-block reveal visible">
                     <div class="tag">Визуальный атлас • 10 раундов</div>
                     <h1>Узнай город мира<br>по одному кадру.</h1>
-                    <p>Архитектура, уличные вывески и свет мегаполисов. Проверь, насколько хорошо ты знаешь географию без карты и подсказок.</p>
+                    <p>Архитектура, уличные вывески и свет мегаполисов. Проверь свою наблюдательность без карты и подсказок.</p>
                     <button class="ghost-btn" onclick="smoothScrollBottom()">К запуску ↓</button>
                 </div>
             </section>
 
             <section id="about" class="section">
                 <div class="container">
-                    <div class="sec-head reveal">
-                        <span class="mono-label">01 / МЕХАНИКА</span>
-                        <h2>Три шага до финиша</h2>
+                    <div class="sec-head center-block reveal">
+                        <span class="mono-label">МЕХАНИКА</span>
+                        <h2>Как всё устроено</h2>
                     </div>
                     <div class="bento-grid">
-                        <div class="bento-card reveal">
+                        <div class="bento-card center-card reveal">
                             <span class="mono-num">01</span>
                             <h3>Анализируй кадр</h3>
-                            <p>Смотри на детали: стиль зданий, транспорт, язык на вывесках и рельеф.</p>
+                            <p>Ищи подсказки в стиле зданий, транспорте и атмосфере улиц.</p>
                         </div>
-                        <div class="bento-card reveal">
+                        <div class="bento-card center-card reveal">
                             <span class="mono-num">02</span>
                             <h3>Делай выбор</h3>
                             <p>Четыре города на выбор. Только один вариант соответствует снимку.</p>
                         </div>
-                        <div class="bento-card reveal">
+                        <div class="bento-card center-card reveal">
                             <span class="mono-num">03</span>
                             <h3>Фиксируй рекорд</h3>
                             <p>Забирай баллы за точные ответы и открывай доступ к новым режимам.</p>
@@ -63,96 +61,64 @@
                 </div>
             </section>
 
-            <section id="modes" class="section">
-                <div class="container">
-                    <div class="sec-head reveal">
-                        <span class="mono-label">02 / КОЛЛЕКЦИЯ</span>
-                        <h2>География раундов</h2>
-                    </div>
-                    <div class="bento-grid">
-                        <div class="bento-card reveal">
-                            <span class="mono-num">A</span>
-                            <h3>Мегаполисы</h3>
-                            <p>Деловые центры, небоскрёбы и панорамы главных столиц мира.</p>
-                        </div>
-                        <div class="bento-card reveal">
-                            <span class="mono-num">B</span>
-                            <h3>Старый свет</h3>
-                            <p>Исторические кварталы, площади, мосты и европейская классика.</p>
-                        </div>
-                        <div class="bento-card reveal">
-                            <span class="mono-num">C</span>
-                            <h3>Контрасты</h3>
-                            <p>От восточных базаров до футуристических набережных Азии.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <section id="bottom-start" class="section">
                 <div class="container reveal">
-                    <div class="launch-panel">
-                        <div>
-                            <span class="mono-label">ГОТОВ К СТАРТУ</span>
-                            <h2>Проверим твой глазомер?</h2>
-                        </div>
+                    <div class="launch-panel center-block">
+                        <span class="mono-label">ГОТОВ К СТАРТУ</span>
+                        <h2 style="margin-bottom: 24px;">Проверим твой глазомер?</h2>
                         <button class="solid-btn" onclick="goQuiz()">Пройти тест</button>
                     </div>
                 </div>
             </section>
 
             <footer>
-                <div class="container foot-row">
-                    <span>ЗагадкаРум</span>
-                    <span class="mono-label">2026 • Атлас визуальных загадок</span>
+                <div class="container center-block">
+                    <span class="mono-label">ЗагадкаРум • 2026</span>
                 </div>
             </footer>
         </div>
-
         <!-- ЛИЧНЫЙ КАБИНЕТ -->
         <div id="cabinet-screen" class="screen screen-hidden">
             <div class="container" style="padding-top: 48px; padding-bottom: 110px;">
-                <div class="cab-top">
-                    <div>
-                        <span class="mono-label">ПРОФИЛЬ ИГРОКА</span>
-                        <h1 id="cab-welcome">Привет, Игрок!</h1>
-                        <p class="muted-text" id="cab-rank">Звание: Начинающий турист</p>
-                    </div>
+                <div class="cab-top center-block">
+                    <span class="mono-label">ПРОФИЛЬ ИГРОКА</span>
+                    <h1 id="cab-welcome">Привет, Игрок!</h1>
+                    <p class="muted-text" id="cab-rank" style="margin-bottom: 20px;">Звание: Начинающий турист</p>
                     <div class="cab-controls">
                         <div class="stat-chip" id="cab-best-score">Рекорд: 0 очков</div>
                         <button class="outline-btn" onclick="openNickModal()">Сменить ник</button>
                     </div>
                 </div>
 
-                <div class="sec-head" style="margin-top: 44px; margin-bottom: 24px;">
-                    <span class="mono-label">ВЫБОР РЕЖИМА</span>
-                    <h2>Доступные сценарии</h2>
+                <div class="sec-head center-block" style="margin-top: 48px; margin-bottom: 28px;">
+                    <span class="mono-label">РЕЖИМЫ</span>
+                    <h2>Выбери сценарий</h2>
                 </div>
 
                 <div class="bento-grid">
-                    <div class="bento-card mode-box">
+                    <div class="bento-card center-card mode-box">
                         <div>
                             <span class="mono-num">01</span>
                             <h3>Режим 1</h3>
-                            <p>Раздел готовится к запуску. Скоро здесь появятся новые задания.</p>
+                            <p>Раздел готовится к запуску.</p>
                         </div>
                         <button class="solid-btn full-w" onclick="openEmptyMode(1)">Открыть</button>
                     </div>
 
-                    <div class="bento-card mode-box">
+                    <div class="bento-card center-card mode-box">
                         <div>
                             <span class="mono-num">02</span>
                             <h3>Режим 2</h3>
-                            <p>Раздел готовится к запуску. Скоро здесь появятся новые задания.</p>
+                            <p>Раздел готовится к запуску.</p>
                         </div>
                         <button class="solid-btn full-w" onclick="openEmptyMode(2)">Открыть</button>
                     </div>
 
-                    <div class="bento-card mode-box">
+                    <div class="bento-card center-card mode-box">
                         <div>
                             <span class="mono-num">03</span>
                             <h3>Режим 3</h3>
-                            <p>Раздел готовится к запуску. Скоро здесь появятся новые задания.</p>
+                            <p>Раздел готовится к запуску.</p>
                         </div>
                         <button class="solid-btn full-w" onclick="openEmptyMode(3)">Открыть</button>
                     </div>
@@ -162,16 +128,16 @@
 
         <!-- ЗАГОТОВКА РЕЖИМОВ 1, 2, 3 -->
         <div id="mode-placeholder-screen" class="screen screen-hidden">
-            <div class="container" style="padding-top: 48px; padding-bottom: 120px; max-width: 720px;">
+            <div class="container" style="padding-top: 48px; padding-bottom: 120px; max-width: 680px;">
                 <div class="quiz-top">
                     <button class="outline-btn" onclick="openCabinet()">← В кабинет</button>
                     <div class="stat-chip" id="mode-badge">Режим 1</div>
                 </div>
 
-                <div class="launch-panel" style="flex-direction: column; align-items: flex-start; gap: 20px;">
-                    <span class="mono-label">СТАТУС: В РАЗРАБОТКЕ</span>
-                    <h2 id="mode-title">Режим 1</h2>
-                    <p class="muted-text">Контент и фотографии для этого режима будут добавлены в ближайшем обновлении.</p>
+                <div class="launch-panel center-block">
+                    <span class="mono-label">В РАЗРАБОТКЕ</span>
+                    <h2 id="mode-title" style="margin: 8px 0 12px;">Режим 1</h2>
+                    <p class="muted-text" style="margin-bottom: 28px;">Фотографии и задания для этого режима появятся здесь позже.</p>
                     <button class="solid-btn" onclick="openCabinet()">Вернуться в кабинет</button>
                 </div>
             </div>
@@ -180,29 +146,29 @@
         <!-- СКОРЫЕ ОБНОВЛЕНИЯ -->
         <div id="gifts-screen" class="screen screen-hidden">
             <div class="container" style="padding-top: 48px; padding-bottom: 110px;">
-                <div class="cab-top">
-                    <div>
-                        <span class="mono-label">ROADMAP</span>
-                        <h1>Скорые обновления</h1>
+                <div class="cab-top center-block">
+                    <span class="mono-label">ROADMAP</span>
+                    <h1>Скорые обновления</h1>
+                    <div style="margin-top: 18px;">
+                        <button class="outline-btn" onclick="openCabinet()">← В кабинет</button>
                     </div>
-                    <button class="outline-btn" onclick="openCabinet()">← В кабинет</button>
                 </div>
 
-                <div class="bento-grid" style="margin-top: 32px;">
-                    <div class="bento-card">
+                <div class="bento-grid" style="margin-top: 36px;">
+                    <div class="bento-card center-card">
                         <span class="mono-num">01</span>
                         <h3>Ежедневные бонусы</h3>
-                        <p>Награды за серию входов и дополнительные баллы к личному рекорду.</p>
+                        <p>Награды за серию входов и дополнительные баллы к рекорду.</p>
                     </div>
-                    <div class="bento-card">
+                    <div class="bento-card center-card">
                         <span class="mono-num">02</span>
                         <h3>Система подсказок</h3>
-                        <p>Возможность убрать два неверных города или открыть подсказку по стране.</p>
+                        <p>Возможность убрать два неверных города в сложных вопросах.</p>
                     </div>
-                    <div class="bento-card">
+                    <div class="bento-card center-card">
                         <span class="mono-num">03</span>
                         <h3>Новые подборки</h3>
-                        <p>Отдельные коллекции по городам России, ночным панорамам и локациям.</p>
+                        <p>Отдельные коллекции по городам России и ночным панорамам.</p>
                     </div>
                 </div>
             </div>
@@ -232,7 +198,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=15"></script>
+    <script src="script.js?v=16"></script>
 </body>
 </html>
-

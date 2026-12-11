@@ -19,12 +19,11 @@ window.addEventListener('DOMContentLoaded', () => {
     if (nick) openCabinet(true);
 });
 
-// Верхнее меню: Главная | Подарки за вход | Ник
 function updateNavMenu(nick) {
     const nav = document.getElementById('nav-menu');
     if (!nav) return;
     nav.innerHTML = nick 
-        ? `<a onclick="goHome()">Главная</a><a onclick="openGifts()">Подарки за вход</a><a class="nav-cab-btn" onclick="openCabinet()">👤 ${nick}</a>`
+        ? `<a onclick="goHome()">Главная</a><a onclick="openGifts()">Скорые обновления</a><a class="nav-cab-btn" onclick="openCabinet()">👤 ${nick}</a>`
         : `<a onclick="scrollToId('about')">Правила</a><a onclick="scrollToId('modes')">Локации</a><a onclick="smoothScrollBottom()">Перейти к тесту</a>`;
 }
 

@@ -188,3 +188,22 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
     .section-header { flex-direction: column; align-items: flex-start; }
     .img-wrap { height: 220px; }
 }
+/* Компактный блок очков рядом со сменой ника и отступ для подарков */
+.cab-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.score-pill {
+    background: var(--bg-card);
+    border: 1px solid rgba(224, 109, 68, 0.4);
+    color: var(--accent);
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+#gifts-screen { padding-bottom: 100px; }

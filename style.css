@@ -130,25 +130,56 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
     padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer;
     transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.opt-btn:hover { border-color: var(--accent); background: rgba(224, 109, 68, 0.14); transform: translateY(-2px); }
-.opt-btn:active { transform: scale(0.97); }
-
-@media (max-width: 768px) {
-    .hero h1 { font-size: 2.25rem; }
-    .grid-3, .options { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    .section-header { flex-direction: column; align-items: flex-start; }
+/* Настройка кнопки для плавного сдвига текста и появления значка */
+.opt-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
-/* Подсветка правильного и неправильного ответа */
+
+.opt-text {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-block;
+}
+
+.opt-icon {
+    position: absolute;
+    right: 18px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    opacity: 0;
+    transform: translateX(12px) scale(0.7);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Когда ответ выбран — сдвигаем текст влево и показываем иконку справа */
+.opt-btn.correct .opt-text,
+.opt-btn.wrong .opt-text {
+    transform: translateX(-14px);
+}
+
+.opt-btn.correct .opt-icon,
+.opt-btn.wrong .opt-icon {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
 .opt-btn.correct {
-    background: rgba(34, 197, 94, 0.25) !important;
+    background: rgba(34, 197, 94, 0.22) !important;
     border-color: #22c55e !important;
     color: #86efac !important;
 }
+.opt-btn.correct .opt-icon { color: #22c55e; }
+
 .opt-btn.wrong {
-    background: rgba(239, 68, 68, 0.25) !important;
+    background: rgba(239, 68, 68, 0.22) !important;
     border-color: #ef4444 !important;
     color: #fca5a5 !important;
 }
+.opt-btn.wrong .opt-icon { color: #ef4444; }
+
 .result-box { text-align: center; padding: 20px 0; }
 .result-score { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--accent); margin: 15px 0; }
+

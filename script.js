@@ -19,11 +19,12 @@ window.addEventListener('DOMContentLoaded', () => {
     if (nick) openCabinet(true);
 });
 
+// Верхнее меню: Главная | Подарки за вход | Ник
 function updateNavMenu(nick) {
     const nav = document.getElementById('nav-menu');
     if (!nav) return;
     nav.innerHTML = nick 
-        ? `<a onclick="goHome()">Главная</a><a class="nav-cab-btn" onclick="openCabinet()">👤 ${nick}</a>`
+        ? `<a onclick="goHome()">Главная</a><a onclick="openGifts()">Подарки за вход</a><a class="nav-cab-btn" onclick="openCabinet()">👤 ${nick}</a>`
         : `<a onclick="scrollToId('about')">Правила</a><a onclick="scrollToId('modes')">Локации</a><a onclick="smoothScrollBottom()">Перейти к тесту</a>`;
 }
 
@@ -33,7 +34,7 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 function switchScreen(targetId, instant = false) {
-    ['home-screen', 'cabinet-screen', 'quiz-screen'].forEach(id => {
+    ['home-screen', 'cabinet-screen', 'gifts-screen', 'quiz-screen'].forEach(id => {
         const el = document.getElementById(id);
         if (el && id !== targetId) {
             el.classList.remove('screen-active');
@@ -56,16 +57,19 @@ function switchScreen(targetId, instant = false) {
 
 function goHome() { switchScreen('home-screen'); }
 
+function openGifts() { switchScreen('gifts-screen'); }
+
 function openCabinet(instant = false) {
     const nick = localStorage.getItem('zagadka_nick') || 'Игрок';
     const best = Number(localStorage.getItem('zagadka_best') || 0);
     const rank = best >= 80 ? "Легенда картографии" : best >= 50 ? "Опытный путешественник" : "Начинающий турист";
 
     document.getElementById('cab-welcome').textContent = `Привет, ${nick}!`;
-    document.getElementById('cab-best-score').textContent = `${best} очков`;
+    document.getElementById('cab-best-score').textContent = `Рекорд: ${best} очков`;
     document.getElementById('cab-rank').textContent = `Звание: ${rank}`;
     switchScreen('cabinet-screen', instant);
 }
+
 function smoothScrollBottom() {
     goHome();
     setTimeout(() => {

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
     </nav>
 
     <div style="position: relative;">
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
         <div id="home-screen" class="screen screen-active">
             <section class="hero">
                 <div class="container reveal visible">
@@ -99,9 +100,9 @@
                 © 2026 ЗагадкаРум — Интерактивный портал визуальных викторин.
             </footer>
         </div>
-
+        <!-- ЛИЧНЫЙ КАБИНЕТ (3 кнопки-заготовки режимов) -->
         <div id="cabinet-screen" class="screen screen-hidden">
-            <div class="container" style="padding-top: 50px; padding-bottom: 60px;">
+            <div class="container" style="padding-top: 50px; padding-bottom: 100px;">
                 <div class="cabinet-header">
                     <div>
                         <span class="hero-kicker" style="margin-bottom: 10px;">Личный кабинет</span>
@@ -114,16 +115,62 @@
                     </div>
                 </div>
 
-                <div class="cta-box" style="margin-top: 20px; padding: 56px 24px;">
-                    <h2 style="font-size: 2rem; margin-bottom: 10px;">Готов к новому раунду?</h2>
-                    <p style="color: var(--text-muted); margin-bottom: 30px;">Испытай себя и попробуй побить свой прошлый рекорд</p>
-                    <button class="primary-btn" onclick="goQuiz()">Начать игру</button>
+                <div style="margin-top: 32px; margin-bottom: 20px;">
+                    <h2 style="font-size: 1.75rem;">Выбор режима</h2>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Нажми на нужный режим, чтобы открыть его</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="card-num">01</span>
+                            <h3>Режим 1</h3>
+                            <p style="margin-bottom: 24px;">Описание первого режима появится здесь позже.</p>
+                        </div>
+                        <button class="primary-btn" style="width: 100%; padding: 14px;" onclick="openEmptyMode(1)">Перейти</button>
+                    </div>
+
+                    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="card-num">02</span>
+                            <h3>Режим 2</h3>
+                            <p style="margin-bottom: 24px;">Описание второго режима появится здесь позже.</p>
+                        </div>
+                        <button class="primary-btn" style="width: 100%; padding: 14px;" onclick="openEmptyMode(2)">Перейти</button>
+                    </div>
+
+                    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="card-num">03</span>
+                            <h3>Режим 3</h3>
+                            <p style="margin-bottom: 24px;">Описание третьего режима появится здесь позже.</p>
+                        </div>
+                        <button class="primary-btn" style="width: 100%; padding: 14px;" onclick="openEmptyMode(3)">Перейти</button>
+                    </div>
                 </div>
             </div>
         </div>
 
+        <!-- ЭКРАН-ЗАГОТОВКА ДЛЯ РЕЖИМОВ 1, 2 И 3 -->
+        <div id="mode-placeholder-screen" class="screen screen-hidden">
+            <div class="container" style="padding-top: 50px; padding-bottom: 120px; max-width: 720px;">
+                <div class="quiz-top">
+                    <button class="back-btn" onclick="openCabinet()">← В кабинет</button>
+                    <div class="badge" id="mode-badge">Режим 1</div>
+                </div>
+
+                <div class="cta-box" style="padding: 64px 28px;">
+                    <span class="hero-kicker" style="margin-bottom: 12px;">В разработке</span>
+                    <h2 id="mode-title" style="font-size: 2.1rem; margin-bottom: 12px;">Режим 1</h2>
+                    <p style="color: var(--text-muted); max-width: 440px; margin: 0 auto 32px;">Здесь скоро появятся новые вопросы, картинки и задания для этого режима.</p>
+                    <button class="primary-btn" onclick="openCabinet()">Вернуться в кабинет</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН: СКОРЫЕ ОБНОВЛЕНИЯ -->
         <div id="gifts-screen" class="screen screen-hidden">
-            <div class="container" style="padding-top: 50px; padding-bottom: 80px;">
+            <div class="container" style="padding-top: 50px; padding-bottom: 100px;">
                 <div class="cabinet-header">
                     <div>
                         <span class="hero-kicker" style="margin-bottom: 10px;">Дорожная карта</span>
@@ -152,6 +199,7 @@
             </div>
         </div>
 
+        <!-- ЭКРАН ТЕСТА -->
         <div id="quiz-screen" class="screen screen-hidden">
             <div class="quiz-top">
                 <button class="back-btn" id="quiz-back-btn" onclick="exitQuiz()">← Назад</button>
@@ -162,6 +210,7 @@
         </div>
     </div>
 
+    <!-- ОКНО СМЕНЫ НИКА -->
     <div id="nick-modal" class="modal-overlay" onclick="if(event.target === this) closeNickModal()">
         <div class="modal-box">
             <span class="hero-kicker" style="margin-bottom: 12px;">Настройка профиля</span>
@@ -175,6 +224,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=12"></script>
 </body>
 </html>

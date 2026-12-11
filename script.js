@@ -1,4 +1,4 @@
-// СПИСОК РАУНДОВ (впиши названия своих файлов картинок и города)
+=// СПИСОК РАУНДОВ (можешь менять пути к своим картинкам и города)
 const questions = [
     { img: "images/1.jpg", options: ["Берлин", "Париж", "Мадрид", "Рим"], answer: 1 },
     { img: "images/2.jpg", options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"], answer: 2 },
@@ -16,14 +16,18 @@ let currentStep = 0;
 let score = 0;
 let locked = false;
 
+// Плавное появление карточек при прокрутке главной страницы
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
     });
 }, { threshold: 0.12 });
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+// Медленный плавный спуск к кнопке запуска теста
 function smoothScrollBottom() {
     goHome();
     setTimeout(() => {
@@ -45,11 +49,15 @@ function smoothScrollBottom() {
     }, 100);
 }
 
+// Переход к нужному разделу из верхнего меню
 function scrollToId(id) {
     goHome();
-    setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 100);
+    setTimeout(() => {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }, 100);
 }
 
+// Запуск викторины
 function goQuiz() {
     currentStep = 0;
     score = 0;
@@ -63,26 +71,32 @@ function goQuiz() {
     }, 250);
 }
 
+// Возврат на главную страницу
 function goHome() {
     const home = document.getElementById('home-screen');
     const quiz = document.getElementById('quiz-screen');
     if (quiz.classList.contains('screen-active')) {
         quiz.classList.replace('screen-active', 'screen-hidden');
-        setTimeout(() => home.classList.replace('screen-hidden', 'screen-active'), 250);
+        setTimeout(() => {
+            home.classList.replace('screen-hidden', 'screen-active');
+        }, 250);
     }
 }
 
+// Отрисовка текущего вопроса и кнопок
 function renderQuestion() {
     locked = false;
     const q = questions[currentStep];
     const badge = document.querySelector('.badge');
-    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    if (badge) {
+        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    }
     
     const gameBox = document.querySelector('.game-box');
     gameBox.innerHTML = `
         <h2 style="text-align: center; font-size: 1.75rem;">Какой город изображён на фото?</h2>
         <div class="img-wrap">
-            <img src="${q.img}" alt="Фото города">
+            <img src="${q.img}" alt="Загаданный город">
         </div>
         <div class="options">
             ${q.options.map((opt, idx) => `
@@ -95,6 +109,7 @@ function renderQuestion() {
     `;
 }
 
+// Проверка ответа со сдвигом текста и галочкой/крестиком
 function checkAnswer(selectedIdx, btn) {
     if (locked) return;
     locked = true;
@@ -118,7 +133,9 @@ function checkAnswer(selectedIdx, btn) {
     }
 
     const badge = document.querySelector('.badge');
-    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    if (badge) {
+        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    }
 
     setTimeout(() => {
         currentStep++;
@@ -130,19 +147,60 @@ function checkAnswer(selectedIdx, btn) {
     }, 1200);
 }
 
+// Финальный экран с вводом ника и сохранением профиля
 function showResult() {
     const gameBox = document.querySelector('.game-box');
     let rank = "Начинающий турист";
     if (score >= 80) rank = "Легенда картографии";
     else if (score >= 50) rank = "Опытный путешественник";
 
-    gameBox.innerHTML = `
-        <div class="result-box">
-            <span class="hero-kicker">Викторина завершена</span>
-            <h2>Твой результат</h2>
-            <div class="result-score">${score} / ${questions.length * 10}</div>
-            <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem;">Звание: <strong style="color: var(--text-primary);">${rank}</strong></p>
-            <button class="primary-btn" onclick="goQuiz()">Сыграть ещё раз</button>
-        </div>
-    `;
+    const savedNick = localStorage.getItem('zagadka_nick');
+
+    if (savedNick) {
+        const prevBest = Number(localStorage.getItem('zagadka_best') || 0);
+        const bestScore = Math.max(score, prevBest);
+        localStorage.setItem('zagadka_best', bestScore);
+
+        gameBox.innerHTML = `
+            <div class="result-box">
+                <span class="hero-kicker">Отличная игра, ${savedNick}!</span>
+                <h2>Понравилось разгадывать?</h2>
+                <div class="result-score">${score} / ${questions.length * 10}</div>
+                <div class="profile-card">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Твой профиль знатока</p>
+                    <p style="font-size: 1.2rem; font-weight: 700; margin: 6px 0;">👤 ${savedNick}</p>
+                    <p style="color: var(--accent); font-weight: 600;">Личный рекорд: ${bestScore} очков</p>
+                </div>
+                <button class="primary-btn" onclick="goQuiz()">Сыграть ещё раз</button>
+            </div>
+        `;
+    } else {
+        gameBox.innerHTML = `
+            <div class="result-box">
+                <span class="hero-kicker">Финиш</span>
+                <h2>Понравилось разгадывать?</h2>
+                <p style="color: var(--text-muted); max-width: 440px; margin: 10px auto 0;">
+                    Ты набрал <strong style="color: var(--text-primary);">${score} из ${questions.length * 10}</strong> очков (${rank}). Введи свой ник, чтобы сохранить результат в профиле!
+                </p>
+                <div class="nick-form">
+                    <input type="text" id="nick-field" class="nick-input" placeholder="Придумай никнейм..." maxlength="18">
+                    <button class="primary-btn" onclick="saveNickname()">Сохранить результат</button>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Сохранение ника игрока в память браузера
+function saveNickname() {
+    const input = document.getElementById('nick-field');
+    const nick = input.value.trim();
+    if (!nick) {
+        input.style.borderColor = '#ef4444';
+        input.placeholder = 'Сначала впиши имя!';
+        return;
+    }
+    localStorage.setItem('zagadka_nick', nick);
+    localStorage.setItem('zagadka_best', score);
+    showResult();
 }

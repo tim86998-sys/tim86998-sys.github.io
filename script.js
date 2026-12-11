@@ -11,52 +11,37 @@ const questions = [
     { img: "images/10.jpg", options: ["Анкара", "Стамбул", "Каир", "Баку"], answer: 1 }
 ];
 
-let currentStep = 0;
-let score = 0;
-let locked = false;
+let currentStep = 0, score = 0, locked = false;
 
 window.addEventListener('DOMContentLoaded', () => {
-    const savedNick = localStorage.getItem('zagadka_nick');
-    updateNavMenu(savedNick);
-    if (savedNick) {
-        openCabinet(true);
-    }
+    const nick = localStorage.getItem('zagadka_nick');
+    updateNavMenu(nick);
+    if (nick) openCabinet(true);
 });
 
 function updateNavMenu(nick) {
-    const navMenu = document.getElementById('nav-menu');
-    if (nick) {
-        navMenu.innerHTML = `
-            <a onclick="goHome()">Главная</a>
-            <a class="nav-cab-btn" onclick="openCabinet()">👤 ${nick}</a>
-        `;
-    } else {
-        navMenu.innerHTML = `
-            <a onclick="scrollToId('about')">Правила</a>
-            <a onclick="scrollToId('modes')">Локации</a>
-            <a onclick="smoothScrollBottom()">Перейти к тесту</a>
-        `;
-    }
+    const nav = document.getElementById('nav-menu');
+    if (!nav) return;
+    nav.innerHTML = nick 
+        ? `<a onclick="goHome()">Главная</a><a class="nav-cab-btn" onclick="openCabinet()">👤 ${nick}</a>`
+        : `<a onclick="scrollToId('about')">Правила</a><a onclick="scrollToId('modes')">Локации</a><a onclick="smoothScrollBottom()">Перейти к тесту</a>`;
 }
 
 const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 function switchScreen(targetId, instant = false) {
-    const screens = ['home-screen', 'cabinet-screen', 'quiz-screen'];
-    screens.forEach(id => {
+    ['home-screen', 'cabinet-screen', 'quiz-screen'].forEach(id => {
         const el = document.getElementById(id);
-        if (id !== targetId) {
+        if (el && id !== targetId) {
             el.classList.remove('screen-active');
             el.classList.add('screen-hidden');
         }
     });
-
     const target = document.getElementById(targetId);
+    if (!target) return;
     if (instant) {
         target.classList.remove('screen-hidden');
         target.classList.add('screen-active');
@@ -69,22 +54,16 @@ function switchScreen(targetId, instant = false) {
     }
 }
 
-function goHome() {
-    switchScreen('home-screen');
-}
+function goHome() { switchScreen('home-screen'); }
 
 function openCabinet(instant = false) {
     const nick = localStorage.getItem('zagadka_nick') || 'Игрок';
     const best = Number(localStorage.getItem('zagadka_best') || 0);
-    
-    let rank = "Начинающий турист";
-    if (best >= 80) rank = "Легенда картографии";
-    else if (best >= 50) rank = "Опытный путешественник";
+    const rank = best >= 80 ? "Легенда картографии" : best >= 50 ? "Опытный путешественник" : "Начинающий турист";
 
     document.getElementById('cab-welcome').textContent = `Привет, ${nick}!`;
     document.getElementById('cab-best-score').textContent = `${best} очков`;
     document.getElementById('cab-rank').textContent = `Звание: ${rank}`;
-
     switchScreen('cabinet-screen', instant);
 }
 
@@ -92,18 +71,15 @@ function smoothScrollBottom() {
     goHome();
     setTimeout(() => {
         const target = document.getElementById('bottom-start');
-        const targetY = target.getBoundingClientRect().top + window.scrollY;
+        const diff = target.getBoundingClientRect().top;
         const startY = window.scrollY;
-        const diff = targetY - startY;
-        const duration = 1500;
         let startTime = null;
-
-        function step(currentTime) {
-            if (!startTime) startTime = currentTime;
-            const progress = Math.min((currentTime - startTime) / duration, 1);
-            const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        function step(t) {
+            if (!startTime) startTime = t;
+            const p = Math.min((t - startTime) / 1500, 1);
+            const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
             window.scrollTo(0, startY + diff * ease);
-            if (progress < 1) requestAnimationFrame(step);
+            if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
     }, 100);
@@ -115,52 +91,37 @@ function scrollToId(id) {
 }
 
 function goQuiz() {
-    currentStep = 0;
-    score = 0;
-    const savedNick = localStorage.getItem('zagadka_nick');
-    document.getElementById('quiz-back-btn').textContent = savedNick ? '← В кабинет' : '← На главную';
+    currentStep = 0; score = 0;
+    const nick = localStorage.getItem('zagadka_nick');
+    document.getElementById('quiz-back-btn').textContent = nick ? '← В кабинет' : '← На главную';
     renderQuestion();
     switchScreen('quiz-screen');
 }
 
 function exitQuiz() {
-    const savedNick = localStorage.getItem('zagadka_nick');
-    if (savedNick) {
-        openCabinet();
-    } else {
-        goHome();
-    }
+    localStorage.getItem('zagadka_nick') ? openCabinet() : goHome();
 }
 
 function renderQuestion() {
     locked = false;
     const q = questions[currentStep];
-    const badge = document.querySelector('.badge');
-    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
-    
-    const gameBox = document.querySelector('.game-box');
-    gameBox.innerHTML = `
+    document.querySelector('.badge').textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    document.querySelector('.game-box').innerHTML = `
         <h2 style="text-align: center; font-size: 1.75rem;">Какой город изображён на фото?</h2>
-        <div class="img-wrap">
-            <img src="${q.img}" alt="Загаданный город">
-        </div>
+        <div class="img-wrap"><img src="${q.img}" alt="Город"></div>
         <div class="options">
             ${q.options.map((opt, idx) => `
                 <button class="opt-btn" onclick="checkAnswer(${idx}, this)">
-                    <span class="opt-text">${opt}</span>
-                    <span class="opt-icon"></span>
-                </button>
-            `).join('')}
-        </div>
-    `;
+                    <span class="opt-text">${opt}</span><span class="opt-icon"></span>
+                </button>`).join('')}
+        </div>`;
 }
 
 function checkAnswer(selectedIdx, btn) {
     if (locked) return;
     locked = true;
-    
     const q = questions[currentStep];
-    const allBtns = document.querySelectorAll('.opt-btn');
+    const btns = document.querySelectorAll('.opt-btn');
 
     if (selectedIdx === q.answer) {
         btn.querySelector('.opt-icon').textContent = '✓';
@@ -169,52 +130,36 @@ function checkAnswer(selectedIdx, btn) {
     } else {
         btn.querySelector('.opt-icon').textContent = '✕';
         btn.classList.add('wrong');
-        
-        const rightBtn = allBtns[q.answer];
-        if (rightBtn) {
-            rightBtn.querySelector('.opt-icon').textContent = '✓';
-            rightBtn.classList.add('correct');
-        }
+        btns[q.answer].querySelector('.opt-icon').textContent = '✓';
+        btns[q.answer].classList.add('correct');
     }
-
-    const badge = document.querySelector('.badge');
-    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    document.querySelector('.badge').textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
 
     setTimeout(() => {
         currentStep++;
-        if (currentStep < questions.length) {
-            renderQuestion();
-        } else {
-            showResult();
-        }
+        currentStep < questions.length ? renderQuestion() : showResult();
     }, 1200);
 }
 
 function showResult() {
     const gameBox = document.querySelector('.game-box');
-    let rank = "Начинающий турист";
-    if (score >= 80) rank = "Легенда картографии";
-    else if (score >= 50) rank = "Опытный путешественник";
+    const rank = score >= 80 ? "Легенда картографии" : score >= 50 ? "Опытный путешественник" : "Начинающий турист";
+    const nick = localStorage.getItem('zagadka_nick');
 
-    const savedNick = localStorage.getItem('zagadka_nick');
-
-    if (savedNick) {
-        const prevBest = Number(localStorage.getItem('zagadka_best') || 0);
-        const bestScore = Math.max(score, prevBest);
-        localStorage.setItem('zagadka_best', bestScore);
-
+    if (nick) {
+        const best = Math.max(score, Number(localStorage.getItem('zagadka_best') || 0));
+        localStorage.setItem('zagadka_best', best);
         gameBox.innerHTML = `
             <div class="result-box">
                 <span class="hero-kicker">Раунд завершён</span>
-                <h2>Отличная игра, ${savedNick}!</h2>
+                <h2>Отличная игра, ${nick}!</h2>
                 <div class="result-score">${score} / ${questions.length * 10}</div>
-                <p style="color: var(--text-muted); margin-bottom: 28px;">Твой личный рекорд: <strong style="color: var(--accent);">${bestScore} очков</strong></p>
+                <p style="color: var(--text-muted); margin-bottom: 28px;">Твой личный рекорд: <strong style="color: var(--accent);">${best} очков</strong></p>
                 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                     <button class="primary-btn" onclick="goQuiz()">Сыграть ещё раз</button>
                     <button class="back-btn" style="padding: 18px 28px; font-size: 1rem;" onclick="openCabinet()">В личный кабинет</button>
                 </div>
-            </div>
-        `;
+            </div>`;
     } else {
         gameBox.innerHTML = `
             <div class="result-box">
@@ -227,32 +172,25 @@ function showResult() {
                     <input type="text" id="nick-field" class="nick-input" placeholder="Придумай никнейм..." maxlength="18">
                     <button class="primary-btn" onclick="saveNickname()">Создать профиль</button>
                 </div>
-            </div>
-        `;
+            </div>`;
     }
 }
 
 function saveNickname() {
     const input = document.getElementById('nick-field');
     const nick = input.value.trim();
-    if (!nick) {
-        input.style.borderColor = '#ef4444';
-        input.placeholder = 'Сначала впиши имя!';
-        return;
-    }
+    if (!nick) { input.style.borderColor = '#ef4444'; return; }
     localStorage.setItem('zagadka_nick', nick);
     localStorage.setItem('zagadka_best', score);
     updateNavMenu(nick);
     openCabinet();
 }
 
-// Открытие размытого окна смены ника (подставляет прошлый ник, чтобы пользователь сам его стёр)
 function openNickModal() {
-    const modal = document.getElementById('nick-modal');
     const input = document.getElementById('modal-nick-input');
     input.value = localStorage.getItem('zagadka_nick') || '';
     input.style.borderColor = 'rgba(244, 241, 234, 0.2)';
-    modal.classList.add('open');
+    document.getElementById('nick-modal').classList.add('open');
     setTimeout(() => input.focus(), 100);
 }
 
@@ -263,8 +201,9 @@ function closeNickModal() {
 function confirmNewNick() {
     const input = document.getElementById('modal-nick-input');
     const newNick = input.value.trim();
-    if (!newNick) {
-        input.style.borderColor = '#ef4444';
-        input.placeholder = 'Впиши новый ник!';
-        return;
-    }
+    if (!newNick) { input.style.borderColor = '#ef4444'; return; }
+    localStorage.setItem('zagadka_nick', newNick);
+    updateNavMenu(newNick);
+    document.getElementById('cab-welcome').textContent = `Привет, ${newNick}!`;
+    closeNickModal();
+}

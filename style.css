@@ -23,7 +23,6 @@ body {
 
 h1, h2 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
 
-/* Ключевые кадры анимаций */
 @keyframes pulseDot {
     0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 109, 68, 0.6); }
     50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(224, 109, 68, 0); }
@@ -35,7 +34,7 @@ h1, h2 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02e
 }
 
 @keyframes photoZoom {
-    from { transform: scale(1.06); opacity: 0.8; }
+    from { transform: scale(1.05); opacity: 0.75; }
     to { transform: scale(1); opacity: 1; }
 }
 
@@ -46,19 +45,14 @@ nav {
 }
 .nav-box { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 .logo { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-.logo-dot {
-    width: 9px; height: 9px; background: var(--accent); border-radius: 50%;
-    animation: pulseDot 2.8s infinite ease-in-out;
-}
+.logo-dot { width: 9px; height: 9px; background: var(--accent); border-radius: 50%; animation: pulseDot 2.8s infinite ease-in-out; }
 .nav-links { display: flex; gap: 32px; }
-.nav-links a { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; transition: color 0.25s; cursor: pointer; position: relative; }
+.nav-links a { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; transition: color 0.25s; cursor: pointer; }
 .nav-links a:hover { color: var(--text-primary); }
 
-/* Выплывание блоков при прокрутке */
 .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
-/* Переключение экранов */
 .screen { transition: opacity 0.45s ease, transform 0.45s ease; }
 .screen-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; position: absolute; width: 100%; top: 0; left: 0; visibility: hidden; }
 .screen-active { opacity: 1; transform: translateY(0); pointer-events: auto; position: relative; visibility: visible; }
@@ -90,25 +84,19 @@ nav {
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .card {
     background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px 28px;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background 0.35s ease;
 }
-.card:hover {
-    transform: translateY(-6px); border-color: rgba(224, 109, 68, 0.45); background: var(--bg-elevated);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-}
-.card-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; color: var(--accent); margin-bottom: 18px; display: block; transition: transform 0.3s ease; }
-.card:hover .card-num { transform: translateX(4px); }
+.card:hover { transform: translateY(-6px); border-color: rgba(224, 109, 68, 0.45); background: var(--bg-elevated); }
+.card-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; color: var(--accent); margin-bottom: 18px; display: block; }
 .card h3 { font-size: 1.18rem; margin-bottom: 10px; font-weight: 600; }
 .card p { color: var(--text-muted); font-size: 0.94rem; }
 
 .cta-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 24px; padding: 64px 32px; text-align: center; }
 .primary-btn {
     background: var(--accent); color: #fff; border: none; padding: 18px 44px; font-size: 1.08rem; font-weight: 700;
-    border-radius: 12px; cursor: pointer; position: relative; overflow: hidden;
-    transition: background 0.25s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+    border-radius: 12px; cursor: pointer; transition: 0.25s;
 }
-.primary-btn:hover { background: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 12px 24px rgba(224, 109, 68, 0.3); }
-.primary-btn:active { transform: scale(0.96); }
+.primary-btn:hover { background: var(--accent-hover); transform: translateY(-3px); }
 
 footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
 
@@ -116,73 +104,45 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
 #quiz-screen { max-width: 720px; margin: 45px auto; padding: 0 20px; }
 .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
 .back-btn { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-subtle); padding: 9px 18px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
-.back-btn:hover { color: var(--text-primary); border-color: rgba(244, 241, 234, 0.3); transform: translateX(-2px); }
+.back-btn:hover { color: var(--text-primary); border-color: rgba(244, 241, 234, 0.3); }
 .badge { background: var(--bg-card); padding: 7px 16px; border-radius: 100px; border: 1px solid rgba(224, 109, 68, 0.35); color: var(--accent); font-weight: 600; font-size: 0.88rem; }
 
 .game-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 22px; padding: 28px; }
 .img-wrap { width: 100%; height: 340px; border-radius: 14px; overflow: hidden; margin: 20px 0 24px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); }
-.img-wrap img { width: 100%; height: 100%; object-fit: cover; animation: photoZoom 0.8s ease-out; transition: transform 0.6s ease; }
-.img-wrap:hover img { transform: scale(1.03); }
+.img-wrap img { width: 100%; height: 100%; object-fit: cover; animation: photoZoom 0.7s ease-out; }
 
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .opt-btn {
+    position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
     background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-primary);
     padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* Настройка кнопки для плавного сдвига текста и появления значка */
-.opt-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
+.opt-btn:hover { border-color: var(--accent); background: rgba(224, 109, 68, 0.14); transform: translateY(-2px); }
 
-.opt-text {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    display: inline-block;
-}
-
+.opt-text { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); display: inline-block; }
 .opt-icon {
-    position: absolute;
-    right: 18px;
-    font-size: 1.25rem;
-    font-weight: 800;
-    opacity: 0;
-    transform: translateX(12px) scale(0.7);
+    position: absolute; right: 18px; font-size: 1.2rem; font-weight: 800;
+    opacity: 0; transform: translateX(12px) scale(0.7);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Когда ответ выбран — сдвигаем текст влево и показываем иконку справа */
 .opt-btn.correct .opt-text,
-.opt-btn.wrong .opt-text {
-    transform: translateX(-14px);
-}
+.opt-btn.wrong .opt-text { transform: translateX(-14px); }
 
 .opt-btn.correct .opt-icon,
-.opt-btn.wrong .opt-icon {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-}
+.opt-btn.wrong .opt-icon { opacity: 1; transform: translateX(0) scale(1); }
 
-.opt-btn.correct {
-    background: rgba(34, 197, 94, 0.22) !important;
-    border-color: #22c55e !important;
-    color: #86efac !important;
-}
+.opt-btn.correct { background: rgba(34, 197, 94, 0.22) !important; border-color: #22c55e !important; color: #86efac !important; }
 .opt-btn.correct .opt-icon { color: #22c55e; }
 
-.opt-btn.wrong {
-    background: rgba(239, 68, 68, 0.22) !important;
-    border-color: #ef4444 !important;
-    color: #fca5a5 !important;
-}
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.22) !important; border-color: #ef4444 !important; color: #fca5a5 !important; }
 .opt-btn.wrong .opt-icon { color: #ef4444; }
 
+/* Финал и форма ввода ника */
 .result-box { text-align: center; padding: 20px 0; }
 .result-score { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--accent); margin: 15px 0; }
-м/* Форма ввода ника и карточка профиля */
+
 .nick-form {
     display: flex;
     flex-direction: column;
@@ -220,3 +180,10 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
     margin: 20px auto 28px;
 }
 
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.25rem; }
+    .grid-3, .options { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+    .img-wrap { height: 220px; }
+}

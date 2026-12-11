@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -23,7 +23,6 @@
     </nav>
 
     <div style="position: relative;">
-        <!-- ГЛАВНАЯ СТРАНИЦА -->
         <div id="home-screen" class="screen screen-active">
             <section class="hero">
                 <div class="container reveal visible">
@@ -101,7 +100,6 @@
             </footer>
         </div>
 
-        <!-- ЛИЧНЫЙ КАБИНЕТ (компактный, очки рядом со сменой ника) -->
         <div id="cabinet-screen" class="screen screen-hidden">
             <div class="container" style="padding-top: 50px; padding-bottom: 60px;">
                 <div class="cabinet-header">
@@ -124,38 +122,36 @@
             </div>
         </div>
 
-        <!-- ОТДЕЛЬНЫЙ ЭКРАН: ПОДАРКИ ЗА ВХОД (Скорые обновления) -->
         <div id="gifts-screen" class="screen screen-hidden">
             <div class="container" style="padding-top: 50px; padding-bottom: 80px;">
                 <div class="cabinet-header">
                     <div>
-                        <span class="hero-kicker" style="margin-bottom: 10px;">Раздел в разработке</span>
-                        <h1 style="font-size: 2.4rem;">Подарки за вход и обновления</h1>
+                        <span class="hero-kicker" style="margin-bottom: 10px;">Дорожная карта</span>
+                        <h1 style="font-size: 2.4rem;">Скорые обновления</h1>
                     </div>
                     <button class="back-btn" onclick="openCabinet()">← В кабинет</button>
                 </div>
 
                 <div class="grid-3">
                     <div class="card">
-                        <span class="card-num">Скоро</span>
-                        <h3>Ежедневные сундуки</h3>
+                        <span class="card-num">01</span>
+                        <h3>Ежедневные награды</h3>
                         <p>Заходи в ЗагадкаРум каждый день, открывай сундук картографа и забирай бонусные очки к рекорду.</p>
                     </div>
                     <div class="card">
-                        <span class="card-num">В планах</span>
-                        <h3>Подсказки для раундов</h3>
-                        <p>Накопленные награды можно будет обменять на подсказку «50 на 50» или название страны в сложных вопросах.</p>
+                        <span class="card-num">02</span>
+                        <h3>Подсказки в раундах</h3>
+                        <p>Накопленные баллы можно будет обменять на подсказку «50 на 50» или название страны в сложных вопросах.</p>
                     </div>
                     <div class="card">
-                        <span class="card-num">Обновление</span>
-                        <h3>Серия входов</h3>
-                        <p>Чем больше дней подряд ты проходишь викторину, тем выше множитель очков в каждом раунде.</p>
+                        <span class="card-num">03</span>
+                        <h3>Новые подборки</h3>
+                        <p>Скоро появятся отдельные режимы: «Города России», «Ночные огни» и «Локации из игр».</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ЭКРАН ТЕСТА -->
         <div id="quiz-screen" class="screen screen-hidden">
             <div class="quiz-top">
                 <button class="back-btn" id="quiz-back-btn" onclick="exitQuiz()">← Назад</button>
@@ -166,7 +162,6 @@
         </div>
     </div>
 
-    <!-- ВСПЛЫВАЮЩЕЕ ОКНО СМЕНЫ НИКА -->
     <div id="nick-modal" class="modal-overlay" onclick="if(event.target === this) closeNickModal()">
         <div class="modal-box">
             <span class="hero-kicker" style="margin-bottom: 12px;">Настройка профиля</span>
@@ -180,6 +175,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>

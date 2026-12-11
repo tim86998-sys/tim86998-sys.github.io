@@ -219,3 +219,41 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
 @media (max-width: 768px) {
     .cabinet-grid { grid-template-columns: 1fr; }
 }
+/* Модальное окно смены ника с размытием заднего фона */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(12, 13, 16, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(244, 241, 234, 0.15);
+    border-radius: 22px;
+    padding: 36px 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    transform: translateY(18px) scale(0.96);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.open .modal-box {
+    transform: translateY(0) scale(1);
+}

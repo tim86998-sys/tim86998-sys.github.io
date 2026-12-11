@@ -5,7 +5,6 @@
     --text: #fafafa;
     --muted: #a1a1aa;
     --accent: #f97316;
-    --accent-hover: #ea580c;
     --border: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.16);
 }
@@ -15,6 +14,8 @@
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+    background-size: 28px 28px;
     color: var(--text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -50,7 +51,7 @@ nav {
     padding: 16px 24px;
 }
 .nav-box {
-    max-width: 1060px; margin: 0 auto;
+    max-width: 960px; margin: 0 auto;
     display: flex; justify-content: space-between; align-items: center;
 }
 .logo {
@@ -62,7 +63,7 @@ nav {
     width: 10px; height: 10px; background: var(--accent);
     border-radius: 2px; transform: rotate(45deg);
 }
-.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
 .nav-links a {
     color: var(--muted); font-size: 0.9rem; font-weight: 500;
     cursor: pointer; transition: color 0.2s;
@@ -70,17 +71,20 @@ nav {
 .nav-links a:hover { color: var(--text); }
 .nav-cab-btn { color: var(--accent) !important; font-weight: 600 !important; }
 
-/* Анимация прокрутки и экранов */
+/* Центрирование и экраны */
+.center-block { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.center-card { text-align: center; }
+
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .screen-hidden { display: none !important; }
 .screen-active { display: block; animation: fadeInScreen 0.35s ease-out; }
 
-.container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
 /* Главный первый экран */
 .hero {
-    padding: 110px 0 90px;
+    padding: 120px 0 100px;
     border-bottom: 1px solid var(--border);
 }
 .tag {
@@ -91,16 +95,16 @@ nav {
     padding: 6px 14px; border-radius: 6px; margin-bottom: 24px;
 }
 .hero h1 {
-    font-size: 3.6rem; line-height: 1.08; margin-bottom: 22px; max-width: 760px;
+    font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; max-width: 720px;
 }
 .hero p {
-    color: var(--muted); font-size: 1.12rem; max-width: 540px; margin-bottom: 38px;
+    color: var(--muted); font-size: 1.1rem; max-width: 520px; margin-bottom: 36px;
 }
 
 /* Кнопки */
 .solid-btn {
     background: var(--text); color: var(--bg); border: none;
-    padding: 15px 32px; font-size: 0.98rem; font-weight: 600;
+    padding: 15px 36px; font-size: 0.98rem; font-weight: 600;
     border-radius: 10px; cursor: pointer;
     transition: transform 0.2s, background 0.2s;
 }
@@ -111,14 +115,13 @@ nav {
 .ghost-btn, .outline-btn {
     background: transparent; color: var(--text);
     border: 1px solid var(--border-strong);
-    padding: 12px 24px; font-size: 0.92rem; font-weight: 500;
+    padding: 12px 26px; font-size: 0.92rem; font-weight: 500;
     border-radius: 10px; cursor: pointer; transition: all 0.2s;
 }
 .ghost-btn:hover, .outline-btn:hover {
-    border-color: var(--text); background: rgba(255, 255, 255, 0.04);
+    border-color: var(--text); background: rgba(255, 255, 255, 0.05);
 }
-
-/* Секции и Bento-сетка */
+/* Секции и карточки */
 .section { padding: 80px 0; border-bottom: 1px solid var(--border); }
 .sec-head { margin-bottom: 40px; }
 .mono-label {
@@ -130,7 +133,7 @@ nav {
 .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .bento-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 16px; padding: 28px;
+    border-radius: 16px; padding: 30px 24px;
     transition: border-color 0.25s, background 0.25s, transform 0.25s;
 }
 .bento-card:hover {
@@ -138,9 +141,9 @@ nav {
 }
 .mono-num {
     display: inline-block; font-size: 0.85rem; color: var(--accent);
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
-.bento-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.bento-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
 .bento-card p { color: var(--muted); font-size: 0.93rem; }
 
 .mode-box { display: flex; flex-direction: column; justify-content: space-between; }
@@ -148,22 +151,19 @@ nav {
 /* Нижняя плашка запуска */
 .launch-panel {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 20px; padding: 48px;
-    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    border-radius: 20px; padding: 52px 32px;
 }
 .launch-panel h2 { font-size: 2rem; }
 
 footer { padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
-.foot-row { display: flex; justify-content: space-between; align-items: center; }
 
 /* Кабинет */
 .cab-top {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    gap: 20px; flex-wrap: wrap; padding-bottom: 32px; border-bottom: 1px solid var(--border);
+    padding-bottom: 36px; border-bottom: 1px solid var(--border);
 }
 .cab-top h1 { font-size: 2.4rem; margin: 4px 0; }
 .muted-text { color: var(--muted); }
-.cab-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cab-controls { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .stat-chip {
     background: var(--surface); border: 1px solid var(--border-strong);
     color: var(--accent); padding: 11px 18px; border-radius: 10px; font-size: 0.88rem;
@@ -231,8 +231,6 @@ footer { padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
 @media (max-width: 768px) {
     .hero h1 { font-size: 2.3rem; }
     .bento-grid, .options { grid-template-columns: 1fr; }
-    .launch-panel { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
     .nav-links { display: none; }
     .img-wrap { height: 220px; }
 }
-

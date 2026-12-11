@@ -1,53 +1,55 @@
+const base = "https://wikimedia.org";
+
 const questions = [
     {
-        img: "https://pexels.com",
+        img: base + "4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/800px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
         options: ["Берлин", "Париж", "Мадрид", "Рим"],
         answer: 1
     },
     {
-        img: "https://pexels.com",
+        img: base + "4/47/New_york_times_square-terabass.jpg/800px-New_york_times_square-terabass.jpg",
         options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"],
         answer: 2
     },
     {
-        img: "https://pexels.com",
+        img: base + "b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/800px-Skyscrapers_of_Shinjuku_2009_January.jpg",
         options: ["Токио", "Сеул", "Шанхай", "Сингапур"],
         answer: 0
     },
     {
-        img: "https://pexels.com",
+        img: base + "d/de/Colosseo_2020.jpg/800px-Colosseo_2020.jpg",
         options: ["Афины", "Барселона", "Неаполь", "Рим"],
         answer: 3
     },
     {
-        img: "https://pexels.com",
+        img: base + "8/87/Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg/800px-Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg",
         options: ["Дублин", "Лондон", "Эдинбург", "Амстердам"],
         answer: 1
     },
     {
-        img: "https://pexels.com",
+        img: base + "a/a2/Moscow-City2019.jpg/800px-Moscow-City2019.jpg",
         options: ["Москва", "Санкт-Петербург", "Астана", "Минск"],
         answer: 0
     },
     {
-        img: "https://pexels.com",
+        img: base + "c/c7/Burj_Khalifa_2021.jpg/800px-Burj_Khalifa_2021.jpg",
         options: ["Доха", "Эр-Рияд", "Дубай", "Абу-Даби"],
         answer: 2
     },
     {
-        img: "https://pexels.com",
+        img: base + "7/7c/Sydney_Opera_House_-_Dec_2008.jpg/800px-Sydney_Opera_House_-_Dec_2008.jpg",
         options: ["Мельбурн", "Окленд", "Сидней", "Кейптаун"],
         answer: 2
     },
     {
-        img: "https://pexels.com",
-        options: ["Анкара", "Стамбул", "Каир", "Баку"],
-        answer: 1
-    },
-    {
-        img: "https://pexels.com",
+        img: base + "a/a7/Prague_%286365119737%29.jpg/800px-Prague_%286365119737%29.jpg",
         options: ["Вена", "Будапешт", "Варшава", "Прага"],
         answer: 3
+    },
+    {
+        img: base + "e/e4/Hagia_Sophia_Mars_2013.jpg/800px-Hagia_Sophia_Mars_2013.jpg",
+        options: ["Анкара", "Стамбул", "Каир", "Баку"],
+        answer: 1
     }
 ];
 
@@ -55,7 +57,6 @@ let currentStep = 0;
 let score = 0;
 let locked = false;
 
-// Плавное появление блоков при прокрутке
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -64,7 +65,6 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// Плавный спуск вниз
 function smoothScrollBottom() {
     goHome();
     setTimeout(() => {
@@ -91,7 +91,6 @@ function scrollToId(id) {
     setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 100);
 }
 
-// Переход к началу викторины
 function goQuiz() {
     currentStep = 0;
     score = 0;
@@ -105,7 +104,6 @@ function goQuiz() {
     }, 250);
 }
 
-// Возврат на главную
 function goHome() {
     const home = document.getElementById('home-screen');
     const quiz = document.getElementById('quiz-screen');
@@ -115,14 +113,11 @@ function goHome() {
     }
 }
 
-// Отрисовка раунда
 function renderQuestion() {
     locked = false;
     const q = questions[currentStep];
     const badge = document.querySelector('.badge');
-    if (badge) {
-        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
-    }
+    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
     
     const gameBox = document.querySelector('.game-box');
     gameBox.innerHTML = `
@@ -141,7 +136,6 @@ function renderQuestion() {
     `;
 }
 
-// Проверка ответа и автоматический переход к следующему раунду
 function checkAnswer(selectedIdx, btn) {
     if (locked) return;
     locked = true;
@@ -165,11 +159,8 @@ function checkAnswer(selectedIdx, btn) {
     }
 
     const badge = document.querySelector('.badge');
-    if (badge) {
-        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
-    }
+    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
 
-    // Переход к следующему раунду через 1.2 секунды
     setTimeout(() => {
         currentStep++;
         if (currentStep < questions.length) {
@@ -180,7 +171,6 @@ function checkAnswer(selectedIdx, btn) {
     }, 1200);
 }
 
-// Финальный экран
 function showResult() {
     const gameBox = document.querySelector('.game-box');
     let rank = "Начинающий турист";

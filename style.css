@@ -276,7 +276,9 @@ footer { padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
 @media (max-width: 768px) {
     .hero h1 { font-size: 2.3rem; }
     .bento-grid, .options { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
+    .nav-box { flex-direction: column; gap: 12px; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .nav-links a { font-size: 0.85rem; }
     .img-wrap { height: 220px; }
 }
 

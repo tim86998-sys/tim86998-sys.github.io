@@ -1,56 +1,15 @@
-const base = "https://wikimedia.org";
-
+// СПИСОК РАУНДОВ (впиши названия своих файлов картинок и города)
 const questions = [
-    {
-        img: base + "4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/800px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
-        options: ["Берлин", "Париж", "Мадрид", "Рим"],
-        answer: 1
-    },
-    {
-        img: base + "4/47/New_york_times_square-terabass.jpg/800px-New_york_times_square-terabass.jpg",
-        options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"],
-        answer: 2
-    },
-    {
-        img: base + "b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/800px-Skyscrapers_of_Shinjuku_2009_January.jpg",
-        options: ["Токио", "Сеул", "Шанхай", "Сингапур"],
-        answer: 0
-    },
-    {
-        img: base + "d/de/Colosseo_2020.jpg/800px-Colosseo_2020.jpg",
-        options: ["Афины", "Барселона", "Неаполь", "Рим"],
-        answer: 3
-    },
-    {
-        img: base + "8/87/Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg/800px-Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg",
-        options: ["Дублин", "Лондон", "Эдинбург", "Амстердам"],
-        answer: 1
-    },
-    {
-        img: base + "a/a2/Moscow-City2019.jpg/800px-Moscow-City2019.jpg",
-        options: ["Москва", "Санкт-Петербург", "Астана", "Минск"],
-        answer: 0
-    },
-    {
-        img: base + "c/c7/Burj_Khalifa_2021.jpg/800px-Burj_Khalifa_2021.jpg",
-        options: ["Доха", "Эр-Рияд", "Дубай", "Абу-Даби"],
-        answer: 2
-    },
-    {
-        img: base + "7/7c/Sydney_Opera_House_-_Dec_2008.jpg/800px-Sydney_Opera_House_-_Dec_2008.jpg",
-        options: ["Мельбурн", "Окленд", "Сидней", "Кейптаун"],
-        answer: 2
-    },
-    {
-        img: base + "a/a7/Prague_%286365119737%29.jpg/800px-Prague_%286365119737%29.jpg",
-        options: ["Вена", "Будапешт", "Варшава", "Прага"],
-        answer: 3
-    },
-    {
-        img: base + "e/e4/Hagia_Sophia_Mars_2013.jpg/800px-Hagia_Sophia_Mars_2013.jpg",
-        options: ["Анкара", "Стамбул", "Каир", "Баку"],
-        answer: 1
-    }
+    { img: "1.jpg", options: ["Берлин", "Париж", "Мадрид", "Рим"], answer: 1 },
+    { img: "2.jpg", options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"], answer: 2 },
+    { img: "3.jpg", options: ["Токио", "Сеул", "Шанхай", "Сингапур"], answer: 0 },
+    { img: "4.jpg", options: ["Афины", "Барселона", "Неаполь", "Рим"], answer: 3 },
+    { img: "5.jpg", options: ["Дублин", "Лондон", "Эдинбург", "Амстердам"], answer: 1 },
+    { img: "6.jpg", options: ["Москва", "Санкт-Петербург", "Астана", "Минск"], answer: 0 },
+    { img: "7.jpg", options: ["Доха", "Эр-Рияд", "Дубай", "Абу-Даби"], answer: 2 },
+    { img: "8.jpg", options: ["Мельбурн", "Окленд", "Сидней", "Кейптаун"], answer: 2 },
+    { img: "9.jpg", options: ["Вена", "Будапешт", "Варшава", "Прага"], answer: 3 },
+    { img: "10.jpg", options: ["Анкара", "Стамбул", "Каир", "Баку"], answer: 1 }
 ];
 
 let currentStep = 0;
@@ -123,7 +82,7 @@ function renderQuestion() {
     gameBox.innerHTML = `
         <h2 style="text-align: center; font-size: 1.75rem;">Какой город изображён на фото?</h2>
         <div class="img-wrap">
-            <img src="${q.img}" alt="Загаданный город">
+            <img src="${q.img}" alt="Фото города">
         </div>
         <div class="options">
             ${q.options.map((opt, idx) => `

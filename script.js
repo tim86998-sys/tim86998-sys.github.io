@@ -1,4 +1,4 @@
-=// СПИСОК РАУНДОВ (можешь менять пути к своим картинкам и города)
+// СПИСОК РАУНДОВ
 const questions = [
     { img: "images/1.jpg", options: ["Берлин", "Париж", "Мадрид", "Рим"], answer: 1 },
     { img: "images/2.jpg", options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"], answer: 2 },
@@ -16,7 +16,7 @@ let currentStep = 0;
 let score = 0;
 let locked = false;
 
-// Плавное появление карточек при прокрутке главной страницы
+// Плавное появление блоков при прокрутке
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -27,7 +27,7 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// Медленный плавный спуск к кнопке запуска теста
+// Медленный спуск вниз
 function smoothScrollBottom() {
     goHome();
     setTimeout(() => {
@@ -49,7 +49,7 @@ function smoothScrollBottom() {
     }, 100);
 }
 
-// Переход к нужному разделу из верхнего меню
+// Переход к разделу
 function scrollToId(id) {
     goHome();
     setTimeout(() => {
@@ -57,7 +57,7 @@ function scrollToId(id) {
     }, 100);
 }
 
-// Запуск викторины
+// Запуск теста
 function goQuiz() {
     currentStep = 0;
     score = 0;
@@ -71,7 +71,7 @@ function goQuiz() {
     }, 250);
 }
 
-// Возврат на главную страницу
+// На главную
 function goHome() {
     const home = document.getElementById('home-screen');
     const quiz = document.getElementById('quiz-screen');
@@ -83,7 +83,7 @@ function goHome() {
     }
 }
 
-// Отрисовка текущего вопроса и кнопок
+// Отрисовка раунда
 function renderQuestion() {
     locked = false;
     const q = questions[currentStep];
@@ -109,7 +109,7 @@ function renderQuestion() {
     `;
 }
 
-// Проверка ответа со сдвигом текста и галочкой/крестиком
+// Проверка ответа
 function checkAnswer(selectedIdx, btn) {
     if (locked) return;
     locked = true;
@@ -147,7 +147,7 @@ function checkAnswer(selectedIdx, btn) {
     }, 1200);
 }
 
-// Финальный экран с вводом ника и сохранением профиля
+// Финальный экран с вводом ника
 function showResult() {
     const gameBox = document.querySelector('.game-box');
     let rank = "Начинающий турист";
@@ -191,7 +191,7 @@ function showResult() {
     }
 }
 
-// Сохранение ника игрока в память браузера
+// Сохранение ника
 function saveNickname() {
     const input = document.getElementById('nick-field');
     const nick = input.value.trim();

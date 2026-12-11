@@ -1,4 +1,3 @@
-// СПИСОК РАУНДОВ
 const questions = [
     { img: "images/1.jpg", options: ["Берлин", "Париж", "Мадрид", "Рим"], answer: 1 },
     { img: "images/2.jpg", options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"], answer: 2 },
@@ -16,18 +15,85 @@ let currentStep = 0;
 let score = 0;
 let locked = false;
 
+// Проверяем при входе на сайт: если ник уже сохранён — сразу кидаем в Личный кабинет!
+window.addEventListener('DOMContentLoaded', () => {
+    const savedNick = localStorage.getItem('zagadka_nick');
+    updateNavMenu(savedNick);
+    if (savedNick) {
+        openCabinet(true);
+    }
+});
+
+// Обновляем верхнее меню в зависимости от того, зарегистрирован ли игрок
+function updateNavMenu(nick) {
+    const navMenu = document.getElementById('nav-menu');
+    if (nick) {
+        navMenu.innerHTML = `
+            <a onclick="goHome()">Главная</a>
+            <a class="nav-cab-btn" onclick="openCabinet()">👤 ${nick}</a>
+        `;
+    } else {
+        navMenu.innerHTML = `
+            <a onclick="scrollToId('about')">Правила</a>
+            <a onclick="scrollToId('modes')">Локации</a>
+            <a onclick="smoothScrollBottom()">Перейти к тесту</a>
+        `;
+    }
+}
+
 // Плавное появление блоков при прокрутке
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
     });
 }, { threshold: 0.12 });
-
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// Медленный спуск вниз
+// Переключение между экранами (Главная / Кабинет / Тест)
+function switchScreen(targetId, instant = false) {
+    const screens = ['home-screen', 'cabinet-screen', 'quiz-screen'];
+    screens.forEach(id => {
+        const el = document.getElementById(id);
+        if (id !== targetId) {
+            el.classList.remove('screen-active');
+            el.classList.add('screen-hidden');
+        }
+    });
+
+    const target = document.getElementById(targetId);
+    if (instant) {
+        target.classList.remove('screen-hidden');
+        target.classList.add('screen-active');
+    } else {
+        setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            target.classList.remove('screen-hidden');
+            target.classList.add('screen-active');
+        }, 200);
+    }
+}
+
+// Клик по логотипу "ЗагадкаРум" всегда открывает Главную страницу
+function goHome() {
+    switchScreen('home-screen');
+}
+
+// Открытие Личного кабинета
+function openCabinet(instant = false) {
+    const nick = localStorage.getItem('zagadka_nick') || 'Игрок';
+    const best = Number(localStorage.getItem('zagadka_best') || 0);
+    
+    let rank = "Начинающий турист";
+    if (best >= 80) rank = "Легенда картографии";
+    else if (best >= 50) rank = "Опытный путешественник";
+
+    document.getElementById('cab-welcome').textContent = `Привет, ${nick}!`;
+    document.getElementById('cab-best-score').textContent = `${best} очков`;
+    document.getElementById('cab-rank').textContent = `Звание: ${rank}`;
+
+    switchScreen('cabinet-screen', instant);
+}
+
 function smoothScrollBottom() {
     goHome();
     setTimeout(() => {
@@ -49,48 +115,36 @@ function smoothScrollBottom() {
     }, 100);
 }
 
-// Переход к разделу
 function scrollToId(id) {
     goHome();
-    setTimeout(() => {
-        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 100);
 }
 
 // Запуск теста
 function goQuiz() {
     currentStep = 0;
     score = 0;
+    const savedNick = localStorage.getItem('zagadka_nick');
+    document.getElementById('quiz-back-btn').textContent = savedNick ? '← В кабинет' : '← На главную';
     renderQuestion();
-    const home = document.getElementById('home-screen');
-    const quiz = document.getElementById('quiz-screen');
-    home.classList.replace('screen-active', 'screen-hidden');
-    setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        quiz.classList.replace('screen-hidden', 'screen-active');
-    }, 250);
+    switchScreen('quiz-screen');
 }
 
-// На главную
-function goHome() {
-    const home = document.getElementById('home-screen');
-    const quiz = document.getElementById('quiz-screen');
-    if (quiz.classList.contains('screen-active')) {
-        quiz.classList.replace('screen-active', 'screen-hidden');
-        setTimeout(() => {
-            home.classList.replace('screen-hidden', 'screen-active');
-        }, 250);
+// Выход из теста (возвращает в кабинет, если есть ник, или на главную)
+function exitQuiz() {
+    const savedNick = localStorage.getItem('zagadka_nick');
+    if (savedNick) {
+        openCabinet();
+    } else {
+        goHome();
     }
 }
 
-// Отрисовка раунда
 function renderQuestion() {
     locked = false;
     const q = questions[currentStep];
     const badge = document.querySelector('.badge');
-    if (badge) {
-        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
-    }
+    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
     
     const gameBox = document.querySelector('.game-box');
     gameBox.innerHTML = `
@@ -109,7 +163,6 @@ function renderQuestion() {
     `;
 }
 
-// Проверка ответа
 function checkAnswer(selectedIdx, btn) {
     if (locked) return;
     locked = true;
@@ -133,9 +186,7 @@ function checkAnswer(selectedIdx, btn) {
     }
 
     const badge = document.querySelector('.badge');
-    if (badge) {
-        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
-    }
+    if (badge) badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
 
     setTimeout(() => {
         currentStep++;
@@ -147,7 +198,6 @@ function checkAnswer(selectedIdx, btn) {
     }, 1200);
 }
 
-// Финальный экран с вводом ника
 function showResult() {
     const gameBox = document.querySelector('.game-box');
     let rank = "Начинающий турист";
@@ -163,15 +213,14 @@ function showResult() {
 
         gameBox.innerHTML = `
             <div class="result-box">
-                <span class="hero-kicker">Отличная игра, ${savedNick}!</span>
-                <h2>Понравилось разгадывать?</h2>
+                <span class="hero-kicker">Раунд завершён</span>
+                <h2>Отличная игра, ${savedNick}!</h2>
                 <div class="result-score">${score} / ${questions.length * 10}</div>
-                <div class="profile-card">
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">Твой профиль знатока</p>
-                    <p style="font-size: 1.2rem; font-weight: 700; margin: 6px 0;">👤 ${savedNick}</p>
-                    <p style="color: var(--accent); font-weight: 600;">Личный рекорд: ${bestScore} очков</p>
+                <p style="color: var(--text-muted); margin-bottom: 28px;">Твой личный рекорд: <strong style="color: var(--accent);">${bestScore} очков</strong></p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <button class="primary-btn" onclick="goQuiz()">Сыграть ещё раз</button>
+                    <button class="back-btn" style="padding: 18px 28px; font-size: 1rem;" onclick="openCabinet()">В личный кабинет</button>
                 </div>
-                <button class="primary-btn" onclick="goQuiz()">Сыграть ещё раз</button>
             </div>
         `;
     } else {
@@ -180,18 +229,17 @@ function showResult() {
                 <span class="hero-kicker">Финиш</span>
                 <h2>Понравилось разгадывать?</h2>
                 <p style="color: var(--text-muted); max-width: 440px; margin: 10px auto 0;">
-                    Ты набрал <strong style="color: var(--text-primary);">${score} из ${questions.length * 10}</strong> очков (${rank}). Введи свой ник, чтобы сохранить результат в профиле!
+                    Ты набрал <strong style="color: var(--text-primary);">${score} из ${questions.length * 10}</strong> очков (${rank}). Введи свой ник, чтобы открыть личный кабинет!
                 </p>
                 <div class="nick-form">
                     <input type="text" id="nick-field" class="nick-input" placeholder="Придумай никнейм..." maxlength="18">
-                    <button class="primary-btn" onclick="saveNickname()">Сохранить результат</button>
+                    <button class="primary-btn" onclick="saveNickname()">Создать профиль</button>
                 </div>
             </div>
         `;
     }
 }
 
-// Сохранение ника
 function saveNickname() {
     const input = document.getElementById('nick-field');
     const nick = input.value.trim();
@@ -202,5 +250,13 @@ function saveNickname() {
     }
     localStorage.setItem('zagadka_nick', nick);
     localStorage.setItem('zagadka_best', score);
-    showResult();
+    updateNavMenu(nick);
+    openCabinet();
+}
+
+function resetNick() {
+    localStorage.removeItem('zagadka_nick');
+    localStorage.removeItem('zagadka_best');
+    updateNavMenu(null);
+    goHome();
 }

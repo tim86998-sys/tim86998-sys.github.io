@@ -187,3 +187,35 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
     .section-header { flex-direction: column; align-items: flex-start; }
     .img-wrap { height: 220px; }
 }
+/* Личный кабинет игрока */
+.cabinet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cabinet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.cab-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.nav-cab-btn {
+    color: var(--accent) !important;
+    font-weight: 700 !important;
+}
+
+@media (max-width: 768px) {
+    .cabinet-grid { grid-template-columns: 1fr; }
+}

@@ -58,7 +58,6 @@ nav {
 .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
-/* Переключение экранов без лишней пустоты снизу */
 .screen-hidden { display: none !important; }
 .screen-active { display: block; animation: fadeInScreen 0.4s ease-out; }
 
@@ -80,7 +79,6 @@ nav {
 }
 .scroll-btn:hover { border-color: var(--accent); background: rgba(224, 109, 68, 0.12); transform: translateY(3px); }
 .scroll-btn:active { transform: scale(0.97); }
-
 .section { padding: 85px 0; border-top: 1px solid var(--border-subtle); }
 .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; gap: 20px; flex-wrap: wrap; }
 .section-title { font-size: 2.3rem; line-height: 1.2; }
@@ -105,8 +103,8 @@ nav {
 
 footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
 
-/* Экран теста */
-#quiz-screen { max-width: 720px; margin: 45px auto; padding: 0 20px; }
+/* Экран теста с комфортным запасом прокрутки снизу */
+#quiz-screen { max-width: 720px; margin: 45px auto 0; padding: 0 20px 140px; }
 .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
 .back-btn { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-subtle); padding: 9px 18px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
 .back-btn:hover { color: var(--text-primary); border-color: rgba(244, 241, 234, 0.3); }
@@ -144,62 +142,43 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
 .opt-btn.wrong { background: rgba(239, 68, 68, 0.22) !important; border-color: #ef4444 !important; color: #fca5a5 !important; }
 .opt-btn.wrong .opt-icon { color: #ef4444; }
 
-/* Финал и форма ввода ника */
 .result-box { text-align: center; padding: 20px 0; }
 .result-score { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--accent); margin: 15px 0; }
 
-.nick-form {
-    display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 24px;
-}
-
+.nick-form { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 24px; }
 .nick-input {
     width: 100%; max-width: 320px; padding: 15px 18px; border-radius: 12px;
     border: 1px solid rgba(244, 241, 234, 0.2); background: var(--bg-elevated);
     color: var(--text-primary); font-family: 'Manrope', sans-serif; font-size: 1rem;
     text-align: center; outline: none; transition: border-color 0.25s, box-shadow 0.25s;
 }
-
-.nick-input:focus {
-    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224, 109, 68, 0.2);
-}
+.nick-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224, 109, 68, 0.2); }
 
 .profile-card {
     background: var(--bg-elevated); border: 1px solid rgba(224, 109, 68, 0.35);
     border-radius: 16px; padding: 20px; max-width: 360px; margin: 20px auto 28px;
 }
 
-/* Личный кабинет игрока */
-.cabinet-header {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    margin-bottom: 32px; gap: 16px; flex-wrap: wrap;
-}
-
+/* Личный кабинет с комфортным запасом прокрутки снизу */
+#cabinet-screen { padding-bottom: 100px; }
+.cabinet-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; gap: 16px; flex-wrap: wrap; }
 .cabinet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-
-.cab-score {
-    font-family: 'Playfair Display', serif; font-size: 2.6rem;
-    color: var(--accent); font-weight: 700; margin: 8px 0;
-}
-
+.cab-score { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--accent); font-weight: 700; margin: 8px 0; }
 .nav-cab-btn { color: var(--accent) !important; font-weight: 700 !important; }
 
-/* Модальное окно смены ника с размытием заднего фона */
 .modal-overlay {
     position: fixed; inset: 0; z-index: 999; background: rgba(12, 13, 16, 0.65);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     display: flex; align-items: center; justify-content: center; padding: 20px;
     opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
 }
-
 .modal-overlay.open { opacity: 1; visibility: visible; }
-
 .modal-box {
     background: var(--bg-card); border: 1px solid rgba(244, 241, 234, 0.15);
     border-radius: 22px; padding: 36px 28px; max-width: 420px; width: 100%;
     text-align: center; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
     transform: translateY(18px) scale(0.96); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
 
 @media (max-width: 768px) {

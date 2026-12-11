@@ -139,3 +139,16 @@ footer { border-top: 1px solid var(--border-subtle); padding: 36px 24px; text-al
     .nav-links { display: none; }
     .section-header { flex-direction: column; align-items: flex-start; }
 }
+/* Подсветка правильного и неправильного ответа */
+.opt-btn.correct {
+    background: rgba(34, 197, 94, 0.25) !important;
+    border-color: #22c55e !important;
+    color: #86efac !important;
+}
+.opt-btn.wrong {
+    background: rgba(239, 68, 68, 0.25) !important;
+    border-color: #ef4444 !important;
+    color: #fca5a5 !important;
+}
+.result-box { text-align: center; padding: 20px 0; }
+.result-score { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--accent); margin: 15px 0; }

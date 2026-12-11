@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -23,7 +23,6 @@
     </nav>
 
     <div style="position: relative;">
-        <!-- ГЛАВНАЯ СТРАНИЦА -->
         <div id="home-screen" class="screen screen-active">
             <section class="hero">
                 <div class="container reveal visible">
@@ -101,7 +100,6 @@
             </footer>
         </div>
 
-        <!-- ЛИЧНЫЙ КАБИНЕТ -->
         <div id="cabinet-screen" class="screen screen-hidden">
             <div class="container" style="padding-top: 50px; padding-bottom: 60px;">
                 <div class="cabinet-header">
@@ -136,7 +134,6 @@
             </div>
         </div>
 
-        <!-- ЭКРАН ТЕСТА -->
         <div id="quiz-screen" class="screen screen-hidden">
             <div class="quiz-top">
                 <button class="back-btn" id="quiz-back-btn" onclick="exitQuiz()">← Назад</button>
@@ -147,7 +144,6 @@
         </div>
     </div>
 
-    <!-- ВСПЛЫВАЮЩЕЕ ОКНО СМЕНЫ НИКА С РАЗМЫТЫМ ФОНОМ -->
     <div id="nick-modal" class="modal-overlay" onclick="if(event.target === this) closeNickModal()">
         <div class="modal-box">
             <span class="hero-kicker" style="margin-bottom: 12px;">Настройка профиля</span>

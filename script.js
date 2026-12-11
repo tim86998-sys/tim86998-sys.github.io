@@ -1,52 +1,51 @@
-// БАЗА ВОПРОСОВ (можешь менять ссылки на фото и названия городов)
 const questions = [
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Берлин", "Париж", "Мадрид", "Рим"],
         answer: 1
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"],
         answer: 2
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Токио", "Сеул", "Шанхай", "Сингапур"],
         answer: 0
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Афины", "Барселона", "Неаполь", "Рим"],
         answer: 3
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Дублин", "Лондон", "Эдинбург", "Амстердам"],
         answer: 1
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Москва", "Санкт-Петербург", "Астана", "Минск"],
         answer: 0
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Доха", "Эр-Рияд", "Дубай", "Абу-Даби"],
         answer: 2
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Мельбурн", "Окленд", "Сидней", "Кейптаун"],
         answer: 2
     },
     {
-        img: "https://wikimedia.org",
-        options: ["Богота", "Мехико", "Лима", "Буэнос-Айрес"],
+        img: "https://pexels.com",
+        options: ["Анкара", "Стамбул", "Каир", "Баку"],
         answer: 1
     },
     {
-        img: "https://wikimedia.org",
+        img: "https://pexels.com",
         options: ["Вена", "Будапешт", "Варшава", "Прага"],
         answer: 3
     }
@@ -56,18 +55,16 @@ let currentStep = 0;
 let score = 0;
 let locked = false;
 
-// Плавное появление элементов при прокрутке
+// Плавное появление блоков при прокрутке
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
     });
 }, { threshold: 0.12 });
 
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// Медленный спуск в самый низ главной страницы
+// Плавный спуск вниз
 function smoothScrollBottom() {
     goHome();
     setTimeout(() => {
@@ -89,15 +86,12 @@ function smoothScrollBottom() {
     }, 100);
 }
 
-// Переход к секции по меню
 function scrollToId(id) {
     goHome();
-    setTimeout(() => {
-        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 100);
 }
 
-// Запуск теста
+// Переход к началу викторины
 function goQuiz() {
     currentStep = 0;
     score = 0;
@@ -117,23 +111,24 @@ function goHome() {
     const quiz = document.getElementById('quiz-screen');
     if (quiz.classList.contains('screen-active')) {
         quiz.classList.replace('screen-active', 'screen-hidden');
-        setTimeout(() => {
-            home.classList.replace('screen-hidden', 'screen-active');
-        }, 250);
+        setTimeout(() => home.classList.replace('screen-hidden', 'screen-active'), 250);
     }
 }
 
-// Отрисовка текущего раунда
+// Отрисовка раунда
 function renderQuestion() {
     locked = false;
     const q = questions[currentStep];
-    document.querySelector('.badge').textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    const badge = document.querySelector('.badge');
+    if (badge) {
+        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    }
     
     const gameBox = document.querySelector('.game-box');
     gameBox.innerHTML = `
         <h2 style="text-align: center; font-size: 1.75rem;">Какой город изображён на фото?</h2>
         <div class="img-wrap">
-            <img src="${q.img}" alt="Город">
+            <img src="${q.img}" alt="Загаданный город">
         </div>
         <div class="options">
             ${q.options.map((opt, idx) => `
@@ -146,10 +141,11 @@ function renderQuestion() {
     `;
 }
 
-// Проверка ответа со сдвигом текста и галочкой/крестиком
+// Проверка ответа и автоматический переход к следующему раунду
 function checkAnswer(selectedIdx, btn) {
     if (locked) return;
     locked = true;
+    
     const q = questions[currentStep];
     const allBtns = document.querySelectorAll('.opt-btn');
 
@@ -162,12 +158,18 @@ function checkAnswer(selectedIdx, btn) {
         btn.classList.add('wrong');
         
         const rightBtn = allBtns[q.answer];
-        rightBtn.querySelector('.opt-icon').textContent = '✓';
-        rightBtn.classList.add('correct');
+        if (rightBtn) {
+            rightBtn.querySelector('.opt-icon').textContent = '✓';
+            rightBtn.classList.add('correct');
+        }
     }
 
-    document.querySelector('.badge').textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    const badge = document.querySelector('.badge');
+    if (badge) {
+        badge.textContent = `Раунд ${currentStep + 1} из ${questions.length} • Очки: ${score}`;
+    }
 
+    // Переход к следующему раунду через 1.2 секунды
     setTimeout(() => {
         currentStep++;
         if (currentStep < questions.length) {
@@ -175,10 +177,10 @@ function checkAnswer(selectedIdx, btn) {
         } else {
             showResult();
         }
-    }, 1250);
+    }, 1200);
 }
 
-// Финальный экран с подсчётом очков
+// Финальный экран
 function showResult() {
     const gameBox = document.querySelector('.game-box');
     let rank = "Начинающий турист";

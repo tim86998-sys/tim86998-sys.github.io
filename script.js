@@ -66,7 +66,6 @@ function openCabinet(instant = false) {
     document.getElementById('cab-rank').textContent = `Звание: ${rank}`;
     switchScreen('cabinet-screen', instant);
 }
-
 function smoothScrollBottom() {
     goHome();
     setTimeout(() => {
@@ -207,3 +206,4 @@ function confirmNewNick() {
     document.getElementById('cab-welcome').textContent = `Привет, ${newNick}!`;
     closeNickModal();
 }
+// КОНЕЦ КОДА

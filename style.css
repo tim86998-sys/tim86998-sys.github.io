@@ -282,3 +282,30 @@ footer { padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
     .img-wrap { height: 220px; }
 }
 
+/* Полоска таймера, зум и поле ввода для режимов */
+.timer-wrap {
+    width: 100%; height: 6px; background: var(--bg);
+    border-radius: 10px; overflow: hidden; margin-top: 14px;
+    border: 1px solid var(--border);
+}
+.timer-bar {
+    height: 100%; width: 100%; background: var(--accent);
+    transition: width 0.1s linear;
+}
+.hardcore-zoom {
+    transform: scale(2.6) !important;
+    transform-origin: center center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.hardcore-form {
+    display: flex; gap: 10px; justify-content: center; margin-top: 10px;
+}
+.hardcore-input {
+    flex: 1; max-width: 320px; padding: 15px 18px; border-radius: 12px;
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+    font-size: 1rem; outline: none; transition: border-color 0.2s, background 0.2s;
+}
+.hardcore-input:focus { border-color: var(--accent); }
+.hardcore-input.correct { border-color: #22c55e !important; background: rgba(34, 197, 94, 0.15) !important; color: #4ade80 !important; }
+.hardcore-input.wrong { border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.15) !important; color: #f87171 !important; }
+.hardcore-feedback { text-align: center; margin-top: 14px; font-weight: 600; font-size: 0.98rem; }

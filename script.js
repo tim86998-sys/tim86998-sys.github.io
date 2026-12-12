@@ -127,6 +127,15 @@ function updateBadge() {
     else badge.textContent = `Раунд ${currentStep + 1} из ${activeList.length} • Очки: ${score}`;
 }
 
+function triggerHeartBreak() {
+    const overlay = document.createElement('div');
+    overlay.className = 'heart-break-overlay';
+    const svgHeart = `<svg viewBox="0 0 24 24" fill="#ef4444"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+    overlay.innerHTML = `<div class="heart-split-wrap"><div class="heart-half left">${svgHeart}</div><div class="heart-half right">${svgHeart}</div></div>`;
+    document.body.appendChild(overlay);
+    setTimeout(() => overlay.remove(), 900);
+}
+
 function renderQuestion() {
     clearInterval(timerInterval); locked = false;
     const q = activeList[currentStep];
@@ -155,7 +164,6 @@ function renderQuestion() {
         </div>`;
     if (currentMode === 'fast') startTimer(6000);
 }
-
 function checkHardcoreAnswer() {
     if (locked) return;
     const input = document.getElementById('hardcore-input');
@@ -179,6 +187,7 @@ function checkHardcoreAnswer() {
         setTimeout(() => showResult(true), 1600);
     }
 }
+
 function startTimer(duration) {
     let timeLeft = duration;
     const bar = document.getElementById('timer-bar');
@@ -243,6 +252,7 @@ function checkAnswer(idx, btn) {
         if (currentMode === 'calm') {
             lives--;
             updateBadge();
+            triggerHeartBreak();
             if (lives <= 0) {
                 setTimeout(() => showResult(true), 1200);
                 return;

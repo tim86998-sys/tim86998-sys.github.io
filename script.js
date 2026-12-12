@@ -92,17 +92,27 @@ function smoothScrollBottom() {
 function getSmartQuestions(fullList, mode) {
     const storageKey = `zagadka_seen_${mode}`;
     let seen = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    let unseen = fullList.filter(q => !seen.includes(q.img));
+
+    const shuffle = (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    };
+
+    let unseen = shuffle(fullList.filter(q => !seen.includes(q.img)));
 
     if (unseen.length === 0) {
-        seen = [];
         localStorage.removeItem(storageKey);
-        unseen = [...fullList];
+        return shuffle(fullList);
     }
 
-    for (let i = unseen.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
+    if (unseen.length < fullList.length) {
+        const seenPool = shuffle(fullList.filter(q => seen.includes(q.img)));
+        localStorage.removeItem(storageKey);
+        return [...unseen, ...seenPool];
     }
 
     return unseen;

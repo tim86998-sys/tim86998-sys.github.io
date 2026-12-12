@@ -1,4 +1,3 @@
-// 1. БАЗОВЫЙ ТЕСТ (на главной странице — оставляем как есть)
 const baseQuestions = [
     { img: "images/1.jpg", options: ["Берлин", "Париж", "Мадрид", "Рим"], answer: 1 },
     { img: "images/2.jpg", options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"], answer: 2 },
@@ -12,23 +11,9 @@ const baseQuestions = [
     { img: "images/10.jpg", options: ["Анкара", "Стамбул", "Каир", "Баку"], answer: 1 }
 ];
 
-// 2. РЕЖИМ 1: СПОКОЙНЫЙ (папка mode1/) — добавляй свои раунды по образцу ниже
-const calmQuestions = [
-    // { img: "mode1/1.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 0 },
-    // { img: "mode1/2.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 1 },
-];
-
-// 3. РЕЖИМ 2: БЫСТРЫЙ (папка mode2/) — добавляй свои раунды по образцу ниже
-const fastQuestions = [
-    // { img: "mode2/1.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 0 },
-    // { img: "mode2/2.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 2 },
-];
-
-// 4. РЕЖИМ 3: ХАРДКОР (папка mode3/) — вписывай только путь к фото и название города
-const hardcoreQuestions = [
-    // { img: "mode3/1.jpg", city: "Название города" },
-    // { img: "mode3/2.jpg", city: "Название города" },
-];
+const calmQuestions = [];
+const fastQuestions = [];
+const hardcoreQuestions = [];
 
 let activeList = [];
 let currentStep = 0, score = 0, locked = false;
@@ -123,7 +108,6 @@ function goQuiz(mode = 'base') {
     const nick = localStorage.getItem('zagadka_nick');
     document.getElementById('quiz-back-btn').textContent = nick ? '← В кабинет' : '← На главную';
 
-    // Если в папке режима пока нет добавленных вопросов — показываем заглушку
     if (activeList.length === 0) {
         document.getElementById('quiz-badge').textContent = 'Режим пуст';
         document.querySelector('.game-box').innerHTML = `
@@ -151,15 +135,10 @@ function exitQuiz() {
 function updateBadge() {
     const badge = document.getElementById('quiz-badge');
     if (!badge) return;
-    if (currentMode === 'calm') {
-        badge.textContent = `${'❤️'.repeat(lives)} • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
-    } else if (currentMode === 'fast') {
-        badge.textContent = `⚡ Быстрый • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
-    } else if (currentMode === 'hardcore') {
-        badge.textContent = `💀 1 Жизнь • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
-    } else {
-        badge.textContent = `Раунд ${currentStep + 1} из ${activeList.length} • Очки: ${score}`;
-    }
+    if (currentMode === 'calm') badge.textContent = `${'❤️'.repeat(lives)} • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
+    else if (currentMode === 'fast') badge.textContent = `⚡ Быстрый • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
+    else if (currentMode === 'hardcore') badge.textContent = `💀 1 Жизнь • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
+    else badge.textContent = `Раунд ${currentStep + 1} из ${activeList.length} • Очки: ${score}`;
 }
 
 function renderQuestion() {
@@ -176,18 +155,12 @@ function renderQuestion() {
                 <input type="text" id="hardcore-input" class="hardcore-input" placeholder="Впиши название города..." autocomplete="off" onkeydown="if(event.key==='Enter') checkHardcoreAnswer()">
                 <button class="solid-btn" style="padding: 15px 24px;" onclick="checkHardcoreAnswer()">Ответить</button>
             </div>
-            <div id="hardcore-feedback" class="hardcore-feedback"></div>
-        `;
-        setTimeout(() => {
-            const inp = document.getElementById('hardcore-input');
-            if (inp) inp.focus();
-        }, 100);
+            <div id="hardcore-feedback" class="hardcore-feedback"></div>`;
+        setTimeout(() => { const inp = document.getElementById('hardcore-input'); if (inp) inp.focus(); }, 100);
         return;
     }
 
-    const hasTimer = (currentMode === 'fast');
-    const timerHtml = hasTimer ? `<div class="timer-wrap"><div class="timer-bar" id="timer-bar"></div></div>` : '';
-
+    const timerHtml = (currentMode === 'fast') ? `<div class="timer-wrap"><div class="timer-bar" id="timer-bar"></div></div>` : '';
     document.querySelector('.game-box').innerHTML = `
         <h2 style="text-align: center; font-size: 1.7rem;">Какой город изображён на фото?</h2>
         ${timerHtml}
@@ -199,7 +172,7 @@ function renderQuestion() {
                 </button>`).join('')}
         </div>`;
 
-    if (hasTimer) startTimer(6000);
+    if (currentMode === 'fast') startTimer(6000);
 }
 
 function checkHardcoreAnswer() {
@@ -212,7 +185,6 @@ function checkHardcoreAnswer() {
     locked = true;
     const q = activeList[currentStep];
     const rightCity = q.city.trim().toLowerCase().replace(/ё/g, 'е');
-
     const img = document.getElementById('round-img');
     if (img) img.classList.remove('hardcore-zoom');
 
@@ -222,10 +194,7 @@ function checkHardcoreAnswer() {
         feedback.textContent = `✓ Верно! Это ${q.city}`;
         score += 25;
         updateBadge();
-        setTimeout(() => {
-            currentStep++;
-            currentStep < activeList.length ? renderQuestion() : showResult(false);
-        }, 1400);
+        setTimeout(() => { currentStep++; currentStep < activeList.length ? renderQuestion() : showResult(false); }, 1400);
     } else {
         input.classList.add('wrong');
         feedback.style.color = '#f87171';
@@ -242,10 +211,7 @@ function startTimer(duration) {
     timerInterval = setInterval(() => {
         timeLeft -= 100;
         if (bar) bar.style.width = `${Math.max(0, (timeLeft / duration) * 100)}%`;
-        if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            handleFail(null);
-        }
+        if (timeLeft <= 0) { clearInterval(timerInterval); handleFail(null); }
     }, 100);
 }
 
@@ -253,14 +219,10 @@ function handleFail(wrongBtn) {
     if (locked) return;
     locked = true;
     clearInterval(timerInterval);
-
     const q = activeList[currentStep];
     const btns = document.querySelectorAll('.opt-btn');
 
-    if (wrongBtn) {
-        wrongBtn.querySelector('.opt-icon').textContent = '✕';
-        wrongBtn.classList.add('wrong');
-    }
+    if (wrongBtn) { wrongBtn.querySelector('.opt-icon').textContent = '✕'; wrongBtn.classList.add('wrong'); }
     btns[q.answer].querySelector('.opt-icon').textContent = '✓';
     btns[q.answer].classList.add('correct');
 
@@ -269,17 +231,13 @@ function handleFail(wrongBtn) {
 
     setTimeout(() => {
         if (currentMode === 'calm' && lives <= 0) showResult(true);
-        else {
-            currentStep++;
-            currentStep < activeList.length ? renderQuestion() : showResult(false);
-        }
+        else { currentStep++; currentStep < activeList.length ? renderQuestion() : showResult(false); }
     }, 1250);
 }
 
 function checkAnswer(selectedIdx, btn) {
     if (locked) return;
     const q = activeList[currentStep];
-
     if (selectedIdx === q.answer) {
         locked = true;
         clearInterval(timerInterval);
@@ -287,13 +245,8 @@ function checkAnswer(selectedIdx, btn) {
         btn.classList.add('correct');
         score += (currentMode === 'fast') ? 15 : 10;
         updateBadge();
-        setTimeout(() => {
-            currentStep++;
-            currentStep < activeList.length ? renderQuestion() : showResult(false);
-        }, 1200);
-    } else {
-        handleFail(btn);
-    }
+        setTimeout(() => { currentStep++; currentStep < activeList.length ? renderQuestion() : showResult(false); }, 1200);
+    } else handleFail(btn);
 }
 
 function showResult(isGameOver) {
@@ -338,28 +291,30 @@ function saveNickname() {
     const input = document.getElementById('nick-field');
     const nick = input.value.trim();
     if (!nick) { input.style.borderColor = '#ef4444'; return; }
-localStorage.setItem('zagadka_nick', nick);
-localStorage.setItem('zagadka_best', score);
-updateNavMenu(nick);
-openCabinet();
+    localStorage.setItem('zagadka_nick', nick);
+    localStorage.setItem('zagadka_best', score);
+    updateNavMenu(nick);
+    openCabinet();
 }
+
 function openNickModal() {
-const input = document.getElementById('modal-nick-input');
-input.value = localStorage.getItem('zagadka_nick') || '';
-input.style.borderColor = 'var(--border-strong)';
-document.getElementById('nick-modal').classList.add('open');
-setTimeout(() => input.focus(), 100);
+    const input = document.getElementById('modal-nick-input');
+    input.value = localStorage.getItem('zagadka_nick') || '';
+    input.style.borderColor = 'var(--border-strong)';
+    document.getElementById('nick-modal').classList.add('open');
+    setTimeout(() => input.focus(), 100);
 }
+
 function closeNickModal() {
-document.getElementById('nick-modal').classList.remove('open');
+    document.getElementById('nick-modal').classList.remove('open');
 }
+
 function confirmNewNick() {
-const input = document.getElementById('modal-nick-input');
-const newNick = input.value.trim();
-if (!newNick) { input.style.borderColor = '#ef4444'; return; }
-localStorage.setItem('zagadka_nick', newNick);
-updateNavMenu(newNick);
-document.getElementById('cab-welcome').textContent = Привет, ${newNick}!;
-closeNickModal();
+    const input = document.getElementById('modal-nick-input');
+    const newNick = input.value.trim();
+    if (!newNick) { input.style.borderColor = '#ef4444'; return; }
+    localStorage.setItem('zagadka_nick', newNick);
+    updateNavMenu(newNick);
+    document.getElementById('cab-welcome').textContent = `Привет, ${newNick}!`;
+    closeNickModal();
 }
-// КОНЕЦ КОДА

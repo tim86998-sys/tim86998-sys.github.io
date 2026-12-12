@@ -291,3 +291,58 @@ footer { padding: 32px 0; color: var(--muted); font-size: 0.88rem; }
     .nav-links a { font-size: 0.85rem; }
     .img-wrap { height: 220px; }
 }
+.heart-break-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(239, 68, 68, 0.08);
+    animation: flashRedBg 0.85s ease-out forwards;
+}
+
+.heart-split-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.heart-half {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 28px rgba(239, 68, 68, 0.65));
+}
+
+.heart-half.left {
+    clip-path: polygon(0 0, 50% 0, 46% 35%, 54% 65%, 50% 100%, 0 100%);
+    animation: crackLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.heart-half.right {
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 54% 65%, 46% 35%);
+    animation: crackRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes flashRedBg {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes crackLeft {
+    0% { transform: scale(0.5); opacity: 0; }
+    20% { transform: scale(1.1); opacity: 1; }
+    35% { transform: scale(1) translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.95) translate(-65px, 35px) rotate(-18deg); opacity: 0; }
+}
+
+@keyframes crackRight {
+    0% { transform: scale(0.5); opacity: 0; }
+    20% { transform: scale(1.1); opacity: 1; }
+    35% { transform: scale(1) translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.95) translate(65px, 35px) rotate(18deg); opacity: 0; }
+}

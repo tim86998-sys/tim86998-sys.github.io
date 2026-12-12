@@ -11,7 +11,29 @@ const baseQuestions = [
     { img: "images/10.jpg", options: ["Анкара", "Стамбул", "Каир", "Баку"], answer: 1 }
 ];
 
-const calmQuestions = [];
+const calmQuestions = [
+    { img: "mode1/1.jpg", options: ["Мадрид", "Барселона", "Валенсия", "Лиссабон"], answer: 1 },
+    { img: "mode1/2.jpg", options: ["Брюгге", "Копенгаген", "Амстердам", "Стокгольм"], answer: 2 },
+    { img: "mode1/3.jpg", options: ["Сеул", "Токио", "Осака", "Тайбэй"], answer: 0 },
+    { img: "mode1/4.jpg", options: ["Флоренция", "Милан", "Неаполь", "Венеция"], answer: 3 },
+    { img: "mode1/5.jpg", options: ["Буэнос-Айрес", "Рио-де-Жанейро", "Сантьяго", "Лима"], answer: 1 },
+    { img: "mode1/6.jpg", options: ["Сиэтл", "Бостон", "Сан-Франциско", "Ванкувер"], answer: 2 },
+    { img: "mode1/7.jpg", options: ["Будапешт", "Вена", "Прага", "Братислава"], answer: 0 },
+    { img: "mode1/8.jpg", options: ["Гонконг", "Куала-Лумпур", "Бангкок", "Сингапур"], answer: 3 },
+    { img: "mode1/9.jpg", options: ["Порту", "Лиссабон", "Севилья", "Афины"], answer: 1 },
+    { img: "mode1/10.jpg", options: ["Москва", "Казань", "Санкт-Петербург", "Калининград"], answer: 2 },
+    { img: "mode1/11.jpg", options: ["Осло", "Хельсинки", "Стокгольм", "Таллин"], answer: 2 },
+    { img: "mode1/12.jpg", options: ["Нью-Йорк", "Чикаго", "Торонто", "Детройт"], answer: 1 },
+    { img: "mode1/13.jpg", options: ["Киото", "Сеул", "Пекин", "Ханой"], answer: 0 },
+    { img: "mode1/14.jpg", options: ["Дублин", "Манчестер", "Белфаст", "Эдинбург"], answer: 3 },
+    { img: "mode1/15.jpg", options: ["Берлин", "Мюнхен", "Цюрих", "Вена"], answer: 1 },
+    { img: "mode1/16.jpg", options: ["Шанхай", "Тайбэй", "Гонконг", "Макао"], answer: 2 },
+    { img: "mode1/17.jpg", options: ["Казань", "Нижний Новгород", "Уфа", "Екатеринбург"], answer: 0 },
+    { img: "mode1/18.jpg", options: ["Рим", "Болонья", "Флоренция", "Верона"], answer: 2 },
+    { img: "mode1/19.jpg", options: ["Калгари", "Монреаль", "Сиэтл", "Ванкувер"], answer: 3 },
+    { img: "mode1/20.jpg", options: ["Ереван", "Тбилиси", "Баку", "Батуми"], answer: 1 }
+];
+
 const fastQuestions = [];
 const hardcoreQuestions = [];
 
@@ -47,16 +69,15 @@ function switchScreen(targetId, instant = false) {
     target.classList.add('screen-active');
     if (!instant) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function goHome() { switchScreen('home-screen'); }
 function openGifts() { switchScreen('gifts-screen'); }
 
 function openCabinet(instant = false) {
     const nick = localStorage.getItem('zagadka_nick') || 'Игрок';
     const best = Number(localStorage.getItem('zagadka_best') || 0);
-    const rank = best >= 180 ? "Легенда Хардкора" : best >= 100 ? "Мастер картографии" : best >= 50 ? "Опытный путешественник" : "Начинающий турист";
     document.getElementById('cab-welcome').textContent = `Привет, ${nick}!`;
     document.getElementById('cab-best-score').textContent = `Рекорд: ${best} очков`;
-    document.getElementById('cab-rank').textContent = `Звание: ${rank}`;
     switchScreen('cabinet-screen', instant);
 }
 
@@ -96,6 +117,7 @@ function exitQuiz() {
     clearInterval(timerInterval);
     localStorage.getItem('zagadka_nick') ? openCabinet() : goHome();
 }
+
 function updateBadge() {
     const badge = document.getElementById('quiz-badge');
     if (!badge) return;
@@ -163,54 +185,96 @@ function startTimer(duration) {
     timerInterval = setInterval(() => {
         timeLeft -= 100;
         if (bar) bar.style.width = `${Math.max(0, (timeLeft / duration) * 100)}%`;
-        if (timeLeft <= 0) { clearInterval(timerInterval); handleFail(null); }
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            handleTimeOut();
+        }
     }, 100);
 }
 
-function handleFail(wrongBtn) {
+function handleTimeOut() {
     if (locked) return;
-    locked = true; clearInterval(timerInterval);
+    locked = true;
     const q = activeList[currentStep];
     const btns = document.querySelectorAll('.opt-btn');
-    if (wrongBtn) { wrongBtn.querySelector('.opt-icon').textContent = '✕'; wrongBtn.classList.add('wrong'); }
-    btns[q.answer].querySelector('.opt-icon').textContent = '✓';
-    btns[q.answer].classList.add('correct');
-    if (currentMode === 'calm') lives--;
-    updateBadge();
+    btns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) {
+            btn.classList.add('correct');
+            const icon = btn.querySelector('.opt-icon');
+            if (icon) icon.textContent = '✓';
+        }
+    });
     setTimeout(() => {
-        if (currentMode === 'calm' && lives <= 0) showResult(true);
-        else { currentStep++; currentStep < activeList.length ? renderQuestion() : showResult(false); }
-    }, 1250);
+        currentStep++;
+        currentStep < activeList.length ? renderQuestion() : showResult(false);
+    }, 1200);
 }
 
-function checkAnswer(selectedIdx, btn) {
+function checkAnswer(idx, btn) {
     if (locked) return;
+    locked = true;
+    clearInterval(timerInterval);
+
     const q = activeList[currentStep];
-    if (selectedIdx === q.answer) {
-        locked = true; clearInterval(timerInterval);
-        btn.querySelector('.opt-icon').textContent = '✓'; btn.classList.add('correct');
-        score += (currentMode === 'fast') ? 15 : 10;
+    const btns = document.querySelectorAll('.opt-btn');
+    btns.forEach(b => b.disabled = true);
+
+    if (idx === q.answer) {
+        btn.classList.add('correct');
+        const icon = btn.querySelector('.opt-icon');
+        if (icon) icon.textContent = '✓';
+        score += (currentMode === 'fast' ? 15 : 10);
         updateBadge();
-        setTimeout(() => { currentStep++; currentStep < activeList.length ? renderQuestion() : showResult(false); }, 1200);
-    } else handleFail(btn);
+        setTimeout(() => {
+            currentStep++;
+            currentStep < activeList.length ? renderQuestion() : showResult(false);
+        }, 1000);
+    } else {
+        btn.classList.add('wrong');
+        const icon = btn.querySelector('.opt-icon');
+        if (icon) icon.textContent = '✕';
+        const rightBtn = btns[q.answer];
+        if (rightBtn) {
+            rightBtn.classList.add('correct');
+            const rIcon = rightBtn.querySelector('.opt-icon');
+            if (rIcon) rIcon.textContent = '✓';
+        }
+        if (currentMode === 'calm') {
+            lives--;
+            updateBadge();
+            if (lives <= 0) {
+                setTimeout(() => showResult(true), 1200);
+                return;
+            }
+        }
+        setTimeout(() => {
+            currentStep++;
+            currentStep < activeList.length ? renderQuestion() : showResult(false);
+        }, 1200);
+    }
 }
 
 function showResult(isGameOver) {
-    const gameBox = document.querySelector('.game-box');
-    const maxScore = currentMode === 'fast' ? activeList.length * 15 : currentMode === 'hardcore' ? activeList.length * 25 : activeList.length * 10;
+    clearInterval(timerInterval);
     const nick = localStorage.getItem('zagadka_nick');
+    const ptsPerQ = currentMode === 'hardcore' ? 25 : currentMode === 'fast' ? 15 : 10;
+    const maxScore = activeList.length * ptsPerQ;
+    const gameBox = document.querySelector('.game-box');
+
     if (nick) {
-        const best = Math.max(score, Number(localStorage.getItem('zagadka_best') || 0));
-        localStorage.setItem('zagadka_best', best);
+        const oldBest = Number(localStorage.getItem('zagadka_best') || 0);
+        const isNewRecord = score > oldBest;
+        if (isNewRecord) localStorage.setItem('zagadka_best', score);
+
         gameBox.innerHTML = `
             <div class="result-box">
-                <span class="mono-label">${isGameOver ? 'ПОРАЖЕНИЕ' : 'РАУНД ЗАВЕРШЁН'}</span>
-                <h2>${isGameOver ? `Жизни закончились, ${nick}!` : `Отличная игра, ${nick}!`}</h2>
-                <div class="result-score">${score} / ${maxScore}</div>
-                <p class="muted-text" style="margin-bottom: 28px;">Твой личный рекорд: <strong style="color: var(--accent);">${best} очков</strong></p>
+                <span class="mono-label">${isGameOver ? 'ИГРА ОКОНЧЕНА' : 'ФИНИШ'}</span>
+                <h2>${isGameOver ? 'Закончились жизни!' : isNewRecord ? 'Новый рекорд!' : 'Отличная игра!'}</h2>
+                <p class="muted-text" style="max-width: 440px; margin: 10px auto 26px;">Ты набрал <strong style="color: var(--text);">${score}</strong> из <strong>${maxScore}</strong> очков.</p>
                 <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                    <button class="solid-btn" onclick="goQuiz('${currentMode}')">Сыграть ещё раз</button>
-                    <button class="outline-btn" onclick="openCabinet()">К выбору режимов</button>
+                    <button class="solid-btn" onclick="goQuiz('${currentMode}')">Сыграть ещё</button>
+                    <button class="outline-btn" onclick="openCabinet()">В кабинет</button>
                 </div>
             </div>`;
     } else {
@@ -218,7 +282,7 @@ function showResult(isGameOver) {
             <div class="result-box">
                 <span class="mono-label">ФИНИШ</span>
                 <h2>Понравилось разгадывать?</h2>
-                <p class="muted-text" style="max-width: 440px; margin: 10px auto 0;">Ты набрал <strong style="color: var(--text);">${score} из ${maxScore}</strong> очков. Введи ник, чтобы открыть личный кабинет!</p>
+                <p class="muted-text" style="max-width: 440px; margin: 10px auto 0;">Ты набрал <strong style="color: var(--text);">${score}</strong> из <strong>${maxScore}</strong> очков. Введи ник, чтобы открыть личный кабинет!</p>
                 <div class="nick-form">
                     <input type="text" id="nick-field" class="nick-input" placeholder="Придумай никнейм..." maxlength="18">
                     <button class="solid-btn" onclick="saveNickname()">Создать профиль</button>
@@ -231,8 +295,10 @@ function saveNickname() {
     const input = document.getElementById('nick-field');
     const nick = input.value.trim();
     if (!nick) { input.style.borderColor = '#ef4444'; return; }
-    localStorage.setItem('zagadka_nick', nick); localStorage.setItem('zagadka_best', score);
-    updateNavMenu(nick); openCabinet();
+    localStorage.setItem('zagadka_nick', nick);
+    localStorage.setItem('zagadka_best', score);
+    updateNavMenu(nick);
+    openCabinet();
 }
 
 function openNickModal() {
@@ -240,12 +306,17 @@ function openNickModal() {
     input.value = localStorage.getItem('zagadka_nick') || '';
     document.getElementById('nick-modal').classList.add('open');
 }
-function closeNickModal() { document.getElementById('nick-modal').classList.remove('open'); }
+
+function closeNickModal() {
+    document.getElementById('nick-modal').classList.remove('open');
+}
+
 function confirmNewNick() {
     const input = document.getElementById('modal-nick-input');
     const newNick = input.value.trim();
     if (!newNick) return;
-    localStorage.setItem('zagadka_nick', newNick); updateNavMenu(newNick);
+    localStorage.setItem('zagadka_nick', newNick);
+    updateNavMenu(newNick);
     document.getElementById('cab-welcome').textContent = `Привет, ${newNick}!`;
     closeNickModal();
 }

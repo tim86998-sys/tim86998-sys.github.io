@@ -1,4 +1,4 @@
-// 1. БАЗОВЫЙ ТЕСТ (на главной странице)
+// 1. БАЗОВЫЙ ТЕСТ (на главной странице — оставляем как есть)
 const baseQuestions = [
     { img: "images/1.jpg", options: ["Берлин", "Париж", "Мадрид", "Рим"], answer: 1 },
     { img: "images/2.jpg", options: ["Чикаго", "Торонто", "Нью-Йорк", "Лос-Анджелес"], answer: 2 },
@@ -12,24 +12,22 @@ const baseQuestions = [
     { img: "images/10.jpg", options: ["Анкара", "Стамбул", "Каир", "Баку"], answer: 1 }
 ];
 
-// 2. РЕЖИМ 1: СПОКОЙНЫЙ (3 жизни)
-const calmQuestions = [...baseQuestions];
+// 2. РЕЖИМ 1: СПОКОЙНЫЙ (папка mode1/) — добавляй свои раунды по образцу ниже
+const calmQuestions = [
+    // { img: "mode1/1.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 0 },
+    // { img: "mode1/2.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 1 },
+];
 
-// 3. РЕЖИМ 2: БЫСТРЫЙ (6 секунд)
-const fastQuestions = [...baseQuestions];
+// 3. РЕЖИМ 2: БЫСТРЫЙ (папка mode2/) — добавляй свои раунды по образцу ниже
+const fastQuestions = [
+    // { img: "mode2/1.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 0 },
+    // { img: "mode2/2.jpg", options: ["Город 1", "Город 2", "Город 3", "Город 4"], answer: 2 },
+];
 
-// 4. РЕЖИМ 3: ХАРДКОР (угадать по кусочку и вписать название вручную)
+// 4. РЕЖИМ 3: ХАРДКОР (папка mode3/) — вписывай только путь к фото и название города
 const hardcoreQuestions = [
-    { img: "images/1.jpg", city: "Париж" },
-    { img: "images/2.jpg", city: "Нью-Йорк" },
-    { img: "images/3.jpg", city: "Токио" },
-    { img: "images/4.jpg", city: "Рим" },
-    { img: "images/5.jpg", city: "Лондон" },
-    { img: "images/6.jpg", city: "Москва" },
-    { img: "images/7.jpg", city: "Дубай" },
-    { img: "images/8.jpg", city: "Сидней" },
-    { img: "images/9.jpg", city: "Прага" },
-    { img: "images/10.jpg", city: "Стамбул" }
+    // { img: "mode3/1.jpg", city: "Название города" },
+    // { img: "mode3/2.jpg", city: "Название города" },
 ];
 
 let activeList = [];
@@ -124,6 +122,23 @@ function goQuiz(mode = 'base') {
 
     const nick = localStorage.getItem('zagadka_nick');
     document.getElementById('quiz-back-btn').textContent = nick ? '← В кабинет' : '← На главную';
+
+    // Если в папке режима пока нет добавленных вопросов — показываем заглушку
+    if (activeList.length === 0) {
+        document.getElementById('quiz-badge').textContent = 'Режим пуст';
+        document.querySelector('.game-box').innerHTML = `
+            <div class="result-box" style="padding: 36px 16px;">
+                <span class="mono-label">ОЖИДАНИЕ КОНТЕНТА</span>
+                <h2 style="margin: 10px 0;">Фотографии ещё не добавлены</h2>
+                <p class="muted-text" style="max-width: 420px; margin: 0 auto 28px;">
+                    Загрузи картинки в папку <strong>${mode === 'calm' ? 'mode1' : mode === 'fast' ? 'mode2' : 'mode3'}/</strong> и впиши города в <strong>script.js</strong>.
+                </p>
+                <button class="solid-btn" onclick="exitQuiz()">Вернуться назад</button>
+            </div>`;
+        switchScreen('quiz-screen');
+        return;
+    }
+
     renderQuestion();
     switchScreen('quiz-screen');
 }
@@ -323,30 +338,27 @@ function saveNickname() {
     const input = document.getElementById('nick-field');
     const nick = input.value.trim();
     if (!nick) { input.style.borderColor = '#ef4444'; return; }
-    localStorage.setItem('zagadka_nick', nick);
-    localStorage.setItem('zagadka_best', score);
-    updateNavMenu(nick);
-    openCabinet();
+localStorage.setItem('zagadka_nick', nick);
+localStorage.setItem('zagadka_best', score);
+updateNavMenu(nick);
+openCabinet();
 }
-
 function openNickModal() {
-    const input = document.getElementById('modal-nick-input');
-    input.value = localStorage.getItem('zagadka_nick') || '';
-    input.style.borderColor = 'var(--border-strong)';
-    document.getElementById('nick-modal').classList.add('open');
-    setTimeout(() => input.focus(), 100);
+const input = document.getElementById('modal-nick-input');
+input.value = localStorage.getItem('zagadka_nick') || '';
+input.style.borderColor = 'var(--border-strong)';
+document.getElementById('nick-modal').classList.add('open');
+setTimeout(() => input.focus(), 100);
 }
-
 function closeNickModal() {
-    document.getElementById('nick-modal').classList.remove('open');
+document.getElementById('nick-modal').classList.remove('open');
 }
-
 function confirmNewNick() {
-    const input = document.getElementById('modal-nick-input');
-    const newNick = input.value.trim();
-    if (!newNick) { input.style.borderColor = '#ef4444'; return; }
-    localStorage.setItem('zagadka_nick', newNick);
-    updateNavMenu(newNick);
+const input = document.getElementById('modal-nick-input');
+const newNick = input.value.trim();
+if (!newNick) { input.style.borderColor = '#ef4444'; return; }
+localStorage.setItem('zagadka_nick', newNick);
+updateNavMenu(newNick);
 document.getElementById('cab-welcome').textContent = Привет, ${newNick}!;
 closeNickModal();
 }

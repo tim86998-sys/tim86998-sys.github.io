@@ -89,15 +89,43 @@ function smoothScrollBottom() {
     }, 100);
 }
 
+function getSmartQuestions(fullList, mode) {
+    const storageKey = `zagadka_seen_${mode}`;
+    let seen = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    let unseen = fullList.filter(q => !seen.includes(q.img));
+
+    if (unseen.length === 0) {
+        seen = [];
+        localStorage.removeItem(storageKey);
+        unseen = [...fullList];
+    }
+
+    for (let i = unseen.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
+    }
+
+    return unseen;
+}
+
+function markQuestionSeen(mode, imgPath) {
+    const storageKey = `zagadka_seen_${mode}`;
+    let seen = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (!seen.includes(imgPath)) {
+        seen.push(imgPath);
+        localStorage.setItem(storageKey, JSON.stringify(seen));
+    }
+}
+
 function goQuiz(mode = 'base') {
     currentMode = mode; currentStep = 0; score = 0;
     lives = mode === 'calm' ? 3 : mode === 'hardcore' ? 1 : 99;
-    activeList = mode === 'calm' ? calmQuestions : mode === 'fast' ? fastQuestions : mode === 'hardcore' ? hardcoreQuestions : baseQuestions;
+    const rawList = mode === 'calm' ? calmQuestions : mode === 'fast' ? fastQuestions : mode === 'hardcore' ? hardcoreQuestions : baseQuestions;
 
     const nick = localStorage.getItem('zagadka_nick');
     document.getElementById('quiz-back-btn').textContent = nick ? '← В кабинет' : '← На главную';
 
-    if (activeList.length === 0) {
+    if (rawList.length === 0) {
         document.getElementById('quiz-badge').textContent = 'Режим пуст';
         document.querySelector('.game-box').innerHTML = `
             <div class="result-box" style="padding: 36px 16px;">
@@ -109,6 +137,8 @@ function goQuiz(mode = 'base') {
         switchScreen('quiz-screen');
         return;
     }
+
+    activeList = getSmartQuestions(rawList, mode);
     renderQuestion();
     switchScreen('quiz-screen');
 }
@@ -133,12 +163,12 @@ function triggerHeartBreak() {
     const svgHeart = `<svg viewBox="0 0 24 24" fill="#ef4444"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
     overlay.innerHTML = `<div class="heart-split-wrap"><div class="heart-half left">${svgHeart}</div><div class="heart-half right">${svgHeart}</div></div>`;
     document.body.appendChild(overlay);
-    setTimeout(() => overlay.remove(), 900);
+    setTimeout(() => overlay.remove(), 1550);
 }
-
 function renderQuestion() {
     clearInterval(timerInterval); locked = false;
     const q = activeList[currentStep];
+    markQuestionSeen(currentMode, q.img);
     updateBadge();
 
     if (currentMode === 'hardcore') {
@@ -164,6 +194,7 @@ function renderQuestion() {
         </div>`;
     if (currentMode === 'fast') startTimer(6000);
 }
+
 function checkHardcoreAnswer() {
     if (locked) return;
     const input = document.getElementById('hardcore-input');
@@ -254,9 +285,14 @@ function checkAnswer(idx, btn) {
             updateBadge();
             triggerHeartBreak();
             if (lives <= 0) {
-                setTimeout(() => showResult(true), 1200);
+                setTimeout(() => showResult(true), 1550);
                 return;
             }
+            setTimeout(() => {
+                currentStep++;
+                currentStep < activeList.length ? renderQuestion() : showResult(false);
+            }, 1550);
+            return;
         }
         setTimeout(() => {
             currentStep++;

@@ -38,7 +38,7 @@ const fastQuestions = [];
 const hardcoreQuestions = [];
 
 let activeList = [], currentStep = 0, score = 0, locked = false;
-let currentMode = 'base', lives = 3, timerInterval = null;
+let currentMode = 'base', lives = 3, streak = 0, timerInterval = null;
 
 window.addEventListener('DOMContentLoaded', () => {
     const nick = localStorage.getItem('zagadka_nick');
@@ -128,7 +128,7 @@ function markQuestionSeen(mode, imgPath) {
 }
 
 function goQuiz(mode = 'base') {
-    currentMode = mode; currentStep = 0; score = 0;
+    currentMode = mode; currentStep = 0; score = 0; streak = 0;
     lives = mode === 'calm' ? 3 : mode === 'hardcore' ? 1 : 99;
     const rawList = mode === 'calm' ? calmQuestions : mode === 'fast' ? fastQuestions : mode === 'hardcore' ? hardcoreQuestions : baseQuestions;
 
@@ -158,13 +158,41 @@ function exitQuiz() {
     localStorage.getItem('zagadka_nick') ? openCabinet() : goHome();
 }
 
+function getFireHtml() {
+    if (currentMode !== 'calm' || streak < 3) return '';
+    const lvl = streak >= 8 ? 3 : streak >= 5 ? 2 : 1;
+    const outerColor = lvl === 3 ? '#facc15' : lvl === 2 ? '#ef4444' : '#f97316';
+    const innerColor = lvl === 3 ? '#ffffff' : lvl === 2 ? '#facc15' : '#fde047';
+
+    return `<span class="streak-badge streak-lvl-${lvl}" title="Серия побед: ${streak}">
+        <svg class="fire-svg" viewBox="0 0 24 24">
+            <path fill="${outerColor}" d="M13.5 2C13.5 2 14.2 5.2 12.1 7.4C10.5 9.1 8 9.8 8 13.5C8 17.1 10.9 20 14.5 20C18.1 20 21 17.1 21 13.5C21 8.8 17.2 4.5 13.5 2Z"/>
+            <path fill="${innerColor}" d="M14 10.5C14 10.5 14.5 12.3 13.2 13.5C12.3 14.4 11 14.8 11 16.8C11 18.6 12.4 20 14.2 20C16 20 17.5 18.6 17.5 16.8C17.5 14.2 15.8 11.9 14 10.5Z"/>
+        </svg>
+        <span>${streak}x</span>
+    </span>`;
+}
+
 function updateBadge() {
     const badge = document.getElementById('quiz-badge');
     if (!badge) return;
-    if (currentMode === 'calm') badge.textContent = `${'❤️'.repeat(lives)} • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
-    else if (currentMode === 'fast') badge.textContent = `⚡ Быстрый • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
-    else if (currentMode === 'hardcore') badge.textContent = `💀 1 Жизнь • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
-    else badge.textContent = `Раунд ${currentStep + 1} из ${activeList.length} • Очки: ${score}`;
+    if (currentMode === 'calm') {
+        badge.innerHTML = `<span>${'❤️'.repeat(lives)} • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}</span>${getFireHtml()}`;
+    } else if (currentMode === 'fast') {
+        badge.textContent = `⚡ Быстрый • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
+    } else if (currentMode === 'hardcore') {
+        badge.textContent = `💀 1 Жизнь • Раунд ${currentStep + 1}/${activeList.length} • Очки: ${score}`;
+    } else {
+        badge.textContent = `Раунд ${currentStep + 1} из ${activeList.length} • Очки: ${score}`;
+    }
+}
+
+function showFloatingPoints(pts, isBonus) {
+    const el = document.createElement('div');
+    el.className = `pts-popup ${isBonus ? 'bonus' : ''}`;
+    el.textContent = isBonus ? `+${pts} 🔥 СЕРИЯ!` : `+${pts}`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
 }
 
 function triggerHeartBreak() {
@@ -274,7 +302,19 @@ function checkAnswer(idx, btn) {
         btn.classList.add('correct');
         const icon = btn.querySelector('.opt-icon');
         if (icon) icon.textContent = '✓';
-        score += (currentMode === 'fast' ? 15 : 10);
+
+        let earned = currentMode === 'fast' ? 15 : 10;
+        let isBonus = false;
+
+        if (currentMode === 'calm') {
+            streak++;
+            if (streak >= 8) { earned = 25; isBonus = true; }
+            else if (streak >= 5) { earned = 20; isBonus = true; }
+            else if (streak >= 3) { earned = 15; isBonus = true; }
+            showFloatingPoints(earned, isBonus);
+        }
+
+        score += earned;
         updateBadge();
         setTimeout(() => {
             currentStep++;
@@ -291,6 +331,7 @@ function checkAnswer(idx, btn) {
             if (rIcon) rIcon.textContent = '✓';
         }
         if (currentMode === 'calm') {
+            streak = 0;
             lives--;
             updateBadge();
             triggerHeartBreak();
@@ -315,7 +356,7 @@ function showResult(isGameOver) {
     clearInterval(timerInterval);
     const nick = localStorage.getItem('zagadka_nick');
     const ptsPerQ = currentMode === 'hardcore' ? 25 : currentMode === 'fast' ? 15 : 10;
-    const maxScore = activeList.length * ptsPerQ;
+    const maxScore = currentMode === 'calm' ? 405 : activeList.length * ptsPerQ;
     const gameBox = document.querySelector('.game-box');
 
     if (nick) {
